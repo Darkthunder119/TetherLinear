@@ -1,8 +1,100 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --radius: 0.5rem
+@theme {
+  /* Font Families */
+  --font-sans: 'Roboto', sans-serif;
+  --font-heading: 'Barlow', sans-serif;
+
+  /* Colors */
+  --color-secondaryWheat: #fcdc7d;
+  --color-secondaryMarigold: #ffc006;
+  --color-primaryPetrol: #005f69;
+  --color-primaryPaleTeal: #9cc4b2;
+  --color-primaryVeryLightGreen: #e3efe0;
+  --color-secondaryMango: #ff9829;
+  --color-redsBerry: #800f2d;
+  --color-redsRouge: #bc1742;
+  --color-redsPinkishRed: #e52a4d;
+  --color-redsSalmon: #ed8682;
+  --color-shadesBlack: #222;
+  --color-shadesVeryDarkGrey: #4a4a4a;
+  --color-shadesDarkGrey: #606060;
+  --color-shadesDarkMetal: #7b7b7b;
+  --color-shadesMetal: #959595;
+  --color-shadesGrey: #b5b5b5;
+  --color-shadesLightGrey: #ddd;
+  --color-shadesVeryLightGrey: #ebebeb;
+  --color-shadesOffWhite: #f5f5f5;
+  --color-offWhite: #fafbfd;
+  --color-shadesWhite: #fff;
+  --color-lightSeaGreen: #2ec4b6;
+  --color-isabelline: #fbf7f4;
+  --color-chinaRose: #ab4e68;
+
+  /* Spacing */
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-s: 12px;
+  --spacing-m: 16px;
+  --spacing-l: 20px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+
+  /* Border Radius */
+  --radius: 0.5rem;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .bg-gradientRadial {
+    background-image: radial-gradient(var(--tw-gradient-stops));
+  }
+
+  .drop-shadow-default {
+    filter: drop-shadow(0px 4px 24px rgba(0, 0, 0, 0.25));
+  }
+
+  .shadow-default {
+    box-shadow: inset 0px 0px 400px 30px;
+  }
+}
+
+/* Custom Animations */
+@layer utilities {
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+
+  .animate-spin-custom {
+    animation: spinner 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spinner {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .dark {
+    color-scheme: dark;
   }
 }
 
