@@ -1,6 +1,6 @@
 const Dashboard = () => (
     <div>
-        <span className="text-offWhite text-xl">Dashboard</span>
+        <span className="text-tetherBlue text-xl">Dashboard</span>
     </div>
 );
 

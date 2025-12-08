@@ -24,6 +24,12 @@ const Navbar: FC = () => {
                             </Avatar>
                             <div>{currentUser?.displayName}</div>
                         </div>
+                        <div className="flex flex-col gap-4">
+                            <Link to="/dashboard">Dashboard</Link>
+                            <Link to="/current-sprint">Current Sprint</Link>
+                            <Link to="/issues">My Issues</Link>
+                            <Link to="/settings">Settings</Link>
+                        </div>
                     </div>
                     <Button className="text-center mb-4 bg-tetherBlue hover:bg-tetherDarkBlue">
                         <Link
