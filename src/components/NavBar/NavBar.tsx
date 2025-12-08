@@ -4,7 +4,9 @@ import { Link, Outlet } from 'react-router-dom';
 
 import { useAuth } from '@/lib/helpers/useAuth';
 
+import Logo from '../Decoration/Logo';
 import { Avatar, AvatarImage, AvatarFallback } from '../ui/avatar';
+import { Button } from '../ui/button';
 
 const Navbar: FC = () => {
     const { signOut, currentUser } = useAuth();
@@ -12,15 +14,18 @@ const Navbar: FC = () => {
     return (
         <div className="bg-shadesOffWhite w-screen h-screen">
             <div className="flex w-full h-full gap-2">
-                <div className="text-primaryPetrol text-xl w-1/8 flex flex-col border-r-4 border-shadesMetal px-4 justify-between">
-                    <div className="py-4 flex gap-4 items-center border-b-4 border-secondaryWheat ">
-                        <Avatar className="cursor-pointer">
-                            <AvatarImage src={currentUser?.photoURL || undefined} />
-                            <AvatarFallback>{currentUser?.displayName?.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div>{currentUser?.displayName}</div>
+                <div className="text-tetherBlue text-xl w-1/8 flex flex-col border-r-4 border-shadesMetal px-4 justify-between">
+                    <div className="py-4 flex flex-col gap-4 items-center">
+                        <Logo className="text-5xl" />
+                        <div className="flex gap-4 items-center">
+                            <Avatar className="cursor-pointer">
+                                <AvatarImage src={currentUser?.photoURL || undefined} />
+                                <AvatarFallback>{currentUser?.displayName?.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div>{currentUser?.displayName}</div>
+                        </div>
                     </div>
-                    <div className="py-4 pl-10">
+                    <Button className="text-center mb-4 bg-tetherBlue hover:bg-tetherDarkBlue">
                         <Link
                             to="/logout"
                             onClick={async () => {
@@ -30,7 +35,7 @@ const Navbar: FC = () => {
                         >
                             Log Out
                         </Link>
-                    </div>
+                    </Button>
                 </div>
                 <Outlet />
             </div>
