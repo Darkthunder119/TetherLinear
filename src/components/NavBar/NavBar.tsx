@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 
 import { Link, Outlet } from 'react-router-dom';
 
@@ -11,10 +11,46 @@ import { Button } from '../ui/button';
 const Navbar: FC = () => {
     const { signOut, currentUser } = useAuth();
 
+    const [mobileOpen, setMobileOpen] = useState(false);
+
     return (
-        <div className="bg-shadesOffWhite w-screen h-screen">
-            <div className="flex w-full h-full gap-2">
-                <div className="text-tetherBlue text-xl w-1/8 flex flex-col border-r-4 border-shadesMetal px-4 justify-between">
+        <div className="bg-shadesOffWhite w-screen min-h-screen">
+            {/* Mobile header */}
+            <header className="lg:hidden w-full flex items-center justify-between px-4 py-3 border-b border-shadesMetal">
+                <div className="flex items-center gap-3">
+                    <Logo className="text-3xl" />
+                </div>
+
+                <button
+                    aria-label="Open menu"
+                    aria-expanded={mobileOpen}
+                    onClick={() => setMobileOpen((s) => !s)}
+                    className="p-2 rounded-md hover:bg-gray-100"
+                >
+                    {/* simple hamburger */}
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        {mobileOpen ? (
+                            <path
+                                strokeWidth={2}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M6 18L18 6M6 6l12 12"
+                            />
+                        ) : (
+                            <path
+                                strokeWidth={2}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M4 6h16M4 12h16M4 18h16"
+                            />
+                        )}
+                    </svg>
+                </button>
+            </header>
+
+            <div className="flex w-full h-screen">
+                {/* Desktop sidebar */}
+                <aside className="hidden lg:flex text-tetherBlue text-xl w-64 flex-col border-r-4 border-shadesMetal px-4 justify-between">
                     <div className="py-4 flex flex-col gap-4 items-center">
                         <Logo className="text-5xl" />
                         <div className="flex gap-4 items-center">
@@ -22,14 +58,25 @@ const Navbar: FC = () => {
                                 <AvatarImage src={currentUser?.photoURL || undefined} />
                                 <AvatarFallback>{currentUser?.displayName?.charAt(0)}</AvatarFallback>
                             </Avatar>
-                            <div>{currentUser?.displayName}</div>
+                            <div>
+                                <div>{currentUser?.displayName}</div>
+                                <div className="text-sm text-shadesMetal">{currentUser?.email}</div>
+                            </div>
                         </div>
-                        <div className="flex flex-col gap-4">
-                            <Link to="/dashboard">Dashboard</Link>
-                            <Link to="/current-sprint">Current Sprint</Link>
-                            <Link to="/issues">My Issues</Link>
-                            <Link to="/settings">Settings</Link>
-                        </div>
+                        <nav className="flex flex-col gap-4 text-sm">
+                            <Link to="/dashboard" className="hover:text-tetherBlue/80">
+                                Dashboard
+                            </Link>
+                            <Link to="/current-sprint" className="hover:text-tetherBlue/80">
+                                Current Sprint
+                            </Link>
+                            <Link to="/issues" className="hover:text-tetherBlue/80">
+                                My Issues
+                            </Link>
+                            <Link to="/settings" className="hover:text-tetherBlue/80">
+                                Settings
+                            </Link>
+                        </nav>
                     </div>
                     <Button className="text-center mb-4 bg-tetherBlue hover:bg-tetherDarkBlue">
                         <Link
@@ -42,9 +89,80 @@ const Navbar: FC = () => {
                             Log Out
                         </Link>
                     </Button>
-                </div>
-                <Outlet />
+                </aside>
+
+                {/* Main content / outlet */}
+                <main className="flex-1 m-4">
+                    <Outlet />
+                </main>
             </div>
+
+            {/* Mobile drawer */}
+            {mobileOpen && (
+                <div className="lg:hidden fixed inset-0 z-50 text-tetherBlue">
+                    <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
+                    <div className="absolute left-0 top-0 bottom-0 w-3/4 bg-white shadow-lg p-4 overflow-auto">
+                        <div className="flex items-center justify-between mb-6">
+                            <div className="flex items-center gap-3">
+                                <Logo className="text-3xl" />
+                            </div>
+                            <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="p-2">
+                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path
+                                        strokeWidth={2}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        d="M6 18L18 6M6 6l12 12"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div className="flex flex-col gap-4">
+                            <div className="flex items-center gap-3">
+                                <Avatar>
+                                    <AvatarImage src={currentUser?.photoURL || undefined} />
+                                    <AvatarFallback>{currentUser?.displayName?.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div>
+                                    <div className="font-medium">{currentUser?.displayName}</div>
+                                    <div className="text-sm text-shadesMetal">{currentUser?.email}</div>
+                                </div>
+                            </div>
+
+                            <nav className="flex flex-col gap-3 mt-4">
+                                <Link to="/dashboard" onClick={() => setMobileOpen(false)}>
+                                    Dashboard
+                                </Link>
+                                <Link to="/current-sprint" onClick={() => setMobileOpen(false)}>
+                                    Current Sprint
+                                </Link>
+                                <Link to="/issues" onClick={() => setMobileOpen(false)}>
+                                    My Issues
+                                </Link>
+                                <Link to="/settings" onClick={() => setMobileOpen(false)}>
+                                    Settings
+                                </Link>
+                            </nav>
+
+                            <div className="mt-6">
+                                <Button className="w-full bg-tetherBlue hover:bg-tetherDarkBlue">
+                                    <Link
+                                        to="/logout"
+                                        onClick={async () => {
+                                            setMobileOpen(false);
+                                            await signOut();
+                                        }}
+                                        className="w-full text-center"
+                                    >
+                                        Log Out
+                                    </Link>
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
