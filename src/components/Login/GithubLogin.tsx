@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import auth from '@/lib/firebase';
 import { useAuth } from '@/lib/helpers/useAuth';
 
+import GitHubIcon from '../Decoration/GitHubIcon';
 import { Button } from '../ui/button';
 
 const GithubLogin: FC = () => {
@@ -21,12 +22,13 @@ const GithubLogin: FC = () => {
                 </CardHeader>
                 <CardContent>
                     <Button
+                        variant="outline"
                         onClick={async () => {
                             await signIn(auth, 'GITHUB');
                             navigate('/dashboard');
                         }}
                     >
-                        Login with GitHub
+                        <GitHubIcon /> Sign in with GitHub
                     </Button>
                 </CardContent>
             </Card>

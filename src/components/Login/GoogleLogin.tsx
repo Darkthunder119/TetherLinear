@@ -7,6 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import auth from '@/lib/firebase';
 import { useAuth } from '@/lib/helpers/useAuth';
 
+import GoogleIcon from '../Decoration/GoogleIcon';
+
 const GoogleLogin: FC = () => {
     const { signIn } = useAuth();
     const navigate = useNavigate();
@@ -27,7 +29,10 @@ const GoogleLogin: FC = () => {
                             navigate('/dashboard');
                         }}
                     >
-                        Login with Google
+                        <div className="flex items-center gap-2 cursor-pointer">
+                            <GoogleIcon />
+                            <span>Sign in with Google</span>
+                        </div>
                     </Button>
                 </CardContent>
             </Card>
