@@ -1,6 +1,75 @@
+import Charts from '@/components/Charts/Charts';
+
 const Dashboard = () => (
     <div>
         <span className="text-tetherBlue text-xl">Dashboard</span>
+        <Charts
+            data={[
+                {
+                    'country': 'AD',
+                    'hot dog': 135,
+                    'burger': 20,
+                    'sandwich': 134,
+                    'kebab': 25,
+                    'fries': 66,
+                    'donut': 170,
+                },
+                {
+                    'country': 'AE',
+                    'hot dog': 135,
+                    'burger': 41,
+                    'sandwich': 79,
+                    'kebab': 1,
+                    'fries': 79,
+                    'donut': 168,
+                },
+                {
+                    'country': 'AF',
+                    'hot dog': 131,
+                    'burger': 61,
+                    'sandwich': 86,
+                    'kebab': 10,
+                    'fries': 126,
+                    'donut': 62,
+                },
+                {
+                    'country': 'AG',
+                    'hot dog': 58,
+                    'burger': 128,
+                    'sandwich': 145,
+                    'kebab': 37,
+                    'fries': 3,
+                    'donut': 9,
+                },
+                {
+                    'country': 'AI',
+                    'hot dog': 53,
+                    'burger': 95,
+                    'sandwich': 36,
+                    'kebab': 47,
+                    'fries': 55,
+                    'donut': 25,
+                },
+                {
+                    'country': 'AL',
+                    'hot dog': 106,
+                    'burger': 24,
+                    'sandwich': 32,
+                    'kebab': 176,
+                    'fries': 93,
+                    'donut': 32,
+                },
+                {
+                    'country': 'AM',
+                    'hot dog': 35,
+                    'burger': 3,
+                    'sandwich': 68,
+                    'kebab': 160,
+                    'fries': 104,
+                    'donut': 105,
+                },
+            ]}
+        />
     </div>
 );
 

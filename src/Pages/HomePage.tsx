@@ -1,7 +1,5 @@
 import { FC } from 'react';
 
-import { Outlet } from 'react-router-dom';
-
 import Navbar from '@/components/NavBar/NavBar';
 import { useAuth } from '@/lib/helpers/useAuth';
 
@@ -15,7 +13,6 @@ const HomePage: FC = () => {
             {currentUser ? (
                 <div>
                     <Navbar />
-                    <Outlet />
                 </div>
             ) : (
                 <Login />
