@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import Navbar from '@/components/NavBar/NavBar';
+import AppLayout from '@/components/Layout/AppLayout';
 import { useAuth } from '@/lib/helpers/useAuth';
 
 import Login from './Login';
@@ -8,17 +8,7 @@ import Login from './Login';
 const HomePage: FC = () => {
     const { currentUser } = useAuth();
 
-    return (
-        <>
-            {currentUser ? (
-                <div>
-                    <Navbar />
-                </div>
-            ) : (
-                <Login />
-            )}
-        </>
-    );
+    return <>{currentUser ? <AppLayout /> : <Login />}</>;
 };
 
 export default HomePage;

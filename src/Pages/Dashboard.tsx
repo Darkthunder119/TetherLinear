@@ -1,10 +1,42 @@
 import Charts from '@/components/Charts/Charts';
 
 const Dashboard = () => (
-    <div>
+    <div className="flex flex-col">
         <span className="text-tetherBlue text-xl">Dashboard</span>
         <Charts
-            data={[
+            dataPie={[
+                {
+                    id: 'php',
+                    label: 'php',
+                    value: 526,
+                    color: 'hsl(55, 70%, 50%)',
+                },
+                {
+                    id: 'lisp',
+                    label: 'lisp',
+                    value: 463,
+                    color: 'hsl(26, 70%, 50%)',
+                },
+                {
+                    id: 'java',
+                    label: 'java',
+                    value: 165,
+                    color: 'hsl(244, 70%, 50%)',
+                },
+                {
+                    id: 'make',
+                    label: 'make',
+                    value: 320,
+                    color: 'hsl(234, 70%, 50%)',
+                },
+                {
+                    id: 'scala',
+                    label: 'scala',
+                    value: 408,
+                    color: 'hsl(112, 70%, 50%)',
+                },
+            ]}
+            dataBar={[
                 {
                     'country': 'AD',
                     'hot dog': 135,

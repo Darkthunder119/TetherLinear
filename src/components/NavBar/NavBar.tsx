@@ -1,6 +1,6 @@
-import { FC, useState } from 'react';
+import { FC, useState, ReactNode } from 'react';
 
-import { Link, Outlet } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { useAuth } from '@/lib/helpers/useAuth';
 
@@ -8,13 +8,13 @@ import Logo from '../Decoration/Logo';
 import { Avatar, AvatarImage, AvatarFallback } from '../ui/avatar';
 import { Button } from '../ui/button';
 
-const Navbar: FC = () => {
+const Navbar: FC<{ children?: ReactNode }> = ({ children }) => {
     const { signOut, currentUser } = useAuth();
 
     const [mobileOpen, setMobileOpen] = useState(false);
 
     return (
-        <div className="bg-shadesOffWhite w-screen min-h-screen">
+        <div className="bg-shadesOffWhite h-screen flex flex-col overflow-hidden">
             {/* Mobile header */}
             <header className="lg:hidden w-full flex items-center justify-between px-4 py-3 border-b border-shadesMetal">
                 <div className="flex items-center gap-3">
@@ -48,9 +48,9 @@ const Navbar: FC = () => {
                 </button>
             </header>
 
-            <div className="flex w-full h-screen">
-                {/* Desktop sidebar */}
-                <aside className="hidden lg:flex text-tetherBlue text-xl w-64 flex-col border-r-4 border-shadesMetal px-4 justify-between">
+            <div className="flex w-full flex-1">
+                {/* Desktop sidebar (never scrolls) */}
+                <aside className="hidden lg:flex text-tetherBlue text-xl w-64 flex-col border-r-4 border-shadesMetal px-4 justify-between h-full overflow-hidden">
                     <div className="py-4 flex flex-col gap-4 items-center">
                         <Logo className="text-5xl" />
                         <div className="flex gap-4 items-center">
@@ -91,10 +91,8 @@ const Navbar: FC = () => {
                     </Button>
                 </aside>
 
-                {/* Main content / outlet */}
-                <main className="flex-1 m-4">
-                    <Outlet />
-                </main>
+                {/* Main content (children supplied by layout) */}
+                <main className="flex-1 overflow-auto min-h-0">{children}</main>
             </div>
 
             {/* Mobile drawer */}
