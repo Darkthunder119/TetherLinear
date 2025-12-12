@@ -2,7 +2,7 @@ import Charts from '@/components/Charts/Charts';
 
 const Dashboard = () => (
     <div className="flex flex-col">
-        <span className="text-tetherBlue text-xl">Dashboard</span>
+        <h1 className="text-tetherBlue text-xl p-6">Dashboard</h1>
         <Charts
             dataPie={[
                 {

@@ -60,12 +60,12 @@ const Charts: FC<ChartsProps> = (props) => {
                     arcLabelsTextColor={{ from: 'color', modifiers: [['darker', 2]] }}
                     legends={[
                         {
-                            anchor: 'bottom',
-                            direction: 'row',
-                            translateY: 56,
+                            anchor: 'bottom-right',
+                            direction: 'column',
                             itemWidth: 100,
                             itemHeight: 18,
                             symbolShape: 'circle',
+                            itemsSpacing: 3,
                         },
                     ]}
                 />
