@@ -48,7 +48,7 @@ const Navbar: FC<{ children?: ReactNode }> = ({ children }) => {
                 </button>
             </header>
 
-            <div className="flex w-full flex-1">
+            <div className="flex w-full h-screen flex-1">
                 {/* Desktop sidebar (never scrolls) */}
                 <aside className="hidden lg:flex text-tetherBlue text-xl w-64 flex-col border-r-4 border-shadesMetal px-4 justify-between h-full overflow-hidden">
                     <div className="py-4 flex flex-col gap-4 items-center">
