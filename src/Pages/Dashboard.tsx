@@ -2,7 +2,8 @@ import Charts from '@/components/Charts/Charts';
 
 const Dashboard = () => (
     <div className="flex flex-col">
-        <h1 className="text-tetherBlue text-xl p-6">Dashboard</h1>
+        <h1 className="text-tetherBlue text-xl px-6 pt-6">Dashboard</h1>
+        <h2 className="text-shadesDarkMetal text-l px-6">{new Date().toDateString()}</h2>
         <Charts
             dataPie={[
                 {
