@@ -8,7 +8,6 @@ import Error from '@/Pages/Error';
 import HomePage from '@/Pages/HomePage';
 import LoggedOut from '@/Pages/LoggedOut';
 
-
 // Router configuration
 const router = createBrowserRouter([
     {

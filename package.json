@@ -35,6 +35,8 @@
         "dev": "vite",
         "build": "vite build",
         "preview": "vite preview",
+        "codegen": "graphql-codegen --config src/codegen.ts",
+        "codegen:watch": "graphql-codegen --config src/codegen.ts --watch",
         "lint": "eslint src/ --ext .ts,.tsx,.js,.jsx --fix && prettier --write 'src/**/*.{ts,tsx,js,jsx}'",
         "prepare": "husky"
     },
@@ -54,6 +56,8 @@
         "@eslint/compat": "^2.0.0",
         "@eslint/eslintrc": "^3.3.3",
         "@eslint/js": "^9.39.1",
+        "@graphql-codegen/cli": "^6.1.1",
+        "@graphql-codegen/client-preset": "^5.2.2",
         "@types/node": "^24.10.1",
         "@typescript-eslint/eslint-plugin": "^8.48.1",
         "@typescript-eslint/parser": "^8.48.1",

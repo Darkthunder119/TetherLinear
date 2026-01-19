@@ -1,0 +1,27 @@
+query Hello($name: String = "") {
+    hello(name: $name)
+}
+
+query GetUser($id: ID = "") {
+    user(id: $id) {
+        createdAt
+        email
+        firebaseUser
+        fullname
+        id
+        updatedAt
+        username
+    }
+}
+
+query GetUsers($limit: Int = 10, $offset: Int = 10) {
+    users(limit: $limit, offset: $offset) {
+        username
+        updatedAt
+        id
+        fullname
+        firebaseUser
+        createdAt
+        email
+    }
+}
