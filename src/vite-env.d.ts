@@ -8,6 +8,8 @@ interface ImportMetaEnv {
     readonly VITE_FIREBASE_PROJECT_ID: string;
     readonly VITE_GRAPHQL_URL: string;
     readonly DEV: boolean;
+    readonly PROD: boolean;
+    readonly MODE: 'development' | 'production' | 'staging';
 }
 
 interface ImportMeta {
