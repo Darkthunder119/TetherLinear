@@ -2,8 +2,8 @@ query Hello($name: String = "") {
     hello(name: $name)
 }
 
-query GetUser($id: ID = "") {
-    user(id: $id) {
+query GetUser($firebaseUser: String! = "") {
+    user(firebaseUser: $firebaseUser) {
         createdAt
         email
         firebaseUser

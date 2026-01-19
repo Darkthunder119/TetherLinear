@@ -62,7 +62,7 @@ export type QueryHelloArgs = {
 };
 
 export type QueryUserArgs = {
-    id: Scalars['ID']['input'];
+    firebaseUser: Scalars['String']['input'];
 };
 
 export type QueryUsersArgs = {
@@ -95,7 +95,7 @@ export type HelloQueryVariables = Exact<{
 export type HelloQuery = { __typename?: 'Query'; hello: string };
 
 export type GetUserQueryVariables = Exact<{
-    id?: InputMaybe<Scalars['ID']['input']>;
+    firebaseUser?: Scalars['String']['input'];
 }>;
 
 export type GetUserQuery = {
@@ -175,8 +175,8 @@ export const GetUserDocument = {
             variableDefinitions: [
                 {
                     kind: 'VariableDefinition',
-                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'id' } },
-                    type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } },
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'firebaseUser' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } } },
                     defaultValue: { kind: 'StringValue', value: '', block: false },
                 },
             ],
@@ -189,8 +189,8 @@ export const GetUserDocument = {
                         arguments: [
                             {
                                 kind: 'Argument',
-                                name: { kind: 'Name', value: 'id' },
-                                value: { kind: 'Variable', name: { kind: 'Name', value: 'id' } },
+                                name: { kind: 'Name', value: 'firebaseUser' },
+                                value: { kind: 'Variable', name: { kind: 'Name', value: 'firebaseUser' } },
                             },
                         ],
                         selectionSet: {

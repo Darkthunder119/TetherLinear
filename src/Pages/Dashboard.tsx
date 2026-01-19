@@ -6,7 +6,6 @@ import { HelloDocument } from '@/lib/graphql/generated/graphql';
 const Dashboard = () => {
     const [result] = useQuery({
         query: HelloDocument,
-        variables: { name: 'Rick' },
     });
 
     return (
