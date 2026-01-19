@@ -18,7 +18,7 @@ const tokenFetch = async (url, options) => {
 };
 
 const client = createClient({
-    url: 'http://localhost:8000/graphql',
+    url: import.meta.env.DEV ? 'http://localhost:8000/graphql' : import.meta.env.VITE_GRAPHQL_URL,
     exchanges: [cacheExchange, fetchExchange],
     fetch: tokenFetch,
 });
