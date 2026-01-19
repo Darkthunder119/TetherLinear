@@ -1,7 +1,7 @@
 import type { CodegenConfig } from '@graphql-codegen/cli';
 
 const config: CodegenConfig = {
-    schema: import.meta.env.VITE_GRAPHQL_URL || 'http://localhost:8000/graphql',
+    schema: import.meta.env.DEV ? 'http://localhost:8000/graphql' : import.meta.env.VITE_GRAPHQL_URL,
     documents: 'src/lib/graphql/**/*.graphql',
     generates: {
         'src/lib/graphql/generated/': {
