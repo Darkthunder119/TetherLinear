@@ -7,7 +7,6 @@ const tokenFetch = async (url, options) => {
 
     const headers = {
         ...options?.headers,
-        'content-type': 'application/json',
     };
 
     if (token) {
