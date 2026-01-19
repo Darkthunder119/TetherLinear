@@ -8,3 +8,4 @@
 - When logging promises, ensure to handle them properly to avoid logging unresolved promises.
 - Read the recent edits carefully and do not suggest code that has been deleted.
 - When suggesting changes to configuration files like package.json, ensure that new scripts or dependencies align with the existing project setup and conventions. (example use Yarn and not npm since the project has a yarn.lock file)
+- Always check to see if we have stopped using any dependency completely. If so, suggest removing it from package.json.
