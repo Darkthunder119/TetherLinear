@@ -25,3 +25,43 @@ query GetUsers($limit: Int = 10, $offset: Int = 10) {
         email
     }
 }
+
+mutation CreateUser($input: CreateUserInput!) {
+    createUser(input: $input) {
+        createdAt
+        email
+        firebaseUser
+        fullname
+        id
+        updatedAt
+        username
+    }
+}
+
+mutation UpdateUser($firebaseUser: String! = "", $input: UpdateUserInput!) {
+    updateUser(firebaseUser: $firebaseUser, input: $input) {
+        createdAt
+        email
+        firebaseUser
+        fullname
+        id
+        updatedAt
+        username
+    }
+}
+
+mutation DeleteUser($firebaseUser: String! = "") {
+    deleteUser(firebaseUser: $firebaseUser)
+}
+
+mutation RegisterUser($idToken: String = "") {
+    register(idToken: $idToken) {
+        createdAt
+        email
+        firebaseUser
+        fullname
+        id
+        updatedAt
+        username
+    }
+}
