@@ -33,16 +33,25 @@ const GoogleLogin: FC = () => {
                             const user = await signIn(auth, 'GOOGLE');
 
                             if (user?.uid && user?.email) {
-                                await createUser({
+                                const result = await createUser({
                                     input: {
                                         firebaseUser: user.uid,
                                         email: user.email,
                                     },
                                 });
-                                toast({
-                                    title: 'Success',
-                                    description: `User created successfully, welcome ${user.displayName || 'User'}!`,
-                                });
+
+                                if (result.error?.message) {
+                                    toast({
+                                        title: 'Error',
+                                        description: result.error.message,
+                                    });
+                                } else {
+                                    toast({
+                                        title: 'Success',
+                                        description: `User created successfully, welcome ${user.displayName || 'User'}!`,
+                                    });
+                                }
+
                                 navigate('/dashboard');
                             } else {
                                 toast({
