@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import auth from '@/lib/firebase';
 import { CreateUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
+import { handleCreateUser } from '@/lib/helpers/userCreationOnLogin';
 
 import GoogleIcon from '../Decoration/GoogleIcon';
 
@@ -16,6 +17,7 @@ const GoogleLogin: FC = () => {
     const { signIn } = useAuth();
     const navigate = useNavigate();
     const { toast } = useToast();
+    const onCreateUser = handleCreateUser({ toast, navigate });
     const [, createUser] = useMutation(CreateUserDocument);
 
     return (
@@ -33,28 +35,7 @@ const GoogleLogin: FC = () => {
                             const user = await signIn(auth, 'GOOGLE');
 
                             if (user?.uid && user?.email) {
-                                const result = await createUser({
-                                    input: {
-                                        firebaseUser: user.uid,
-                                        email: user.email,
-                                    },
-                                });
-
-                                if (result.error?.message) {
-                                    toast({
-                                        toastType: 'error',
-                                        title: 'Error',
-                                        description: result.error.message,
-                                    });
-                                } else {
-                                    toast({
-                                        toastType: 'success',
-                                        title: 'Success',
-                                        description: `User created successfully, welcome ${user.displayName || 'User'}!`,
-                                    });
-                                }
-
-                                navigate('/dashboard');
+                                await onCreateUser(createUser, user.uid, user.email, user.displayName);
                             } else {
                                 toast({
                                     toastType: 'error',

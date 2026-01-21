@@ -1,10 +1,14 @@
 import { FC } from 'react';
 
 import { useNavigate } from 'react-router-dom';
+import { useMutation } from 'urql';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
 import auth from '@/lib/firebase';
+import { CreateUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
+import { handleCreateUser } from '@/lib/helpers/userCreationOnLogin';
 
 import GitHubIcon from '../Decoration/GitHubIcon';
 import { Button } from '../ui/button';
@@ -12,6 +16,9 @@ import { Button } from '../ui/button';
 const GithubLogin: FC = () => {
     const { signIn } = useAuth();
     const navigate = useNavigate();
+    const { toast } = useToast();
+    const [, createUser] = useMutation(CreateUserDocument);
+    const onCreateUser = handleCreateUser({ toast, navigate });
 
     return (
         <div>
@@ -24,8 +31,18 @@ const GithubLogin: FC = () => {
                     <Button
                         variant="outline"
                         onClick={async () => {
-                            await signIn(auth, 'GITHUB');
-                            navigate('/dashboard');
+                            const user = await signIn(auth, 'GITHUB');
+
+                            if (user?.uid && user?.email) {
+                                await onCreateUser(createUser, user.uid, user.email, user.displayName);
+                            } else {
+                                toast({
+                                    toastType: 'error',
+                                    title: 'Authentication Failed',
+                                    description: 'User authentication failed.',
+                                });
+                                navigate('/login');
+                            }
                         }}
                     >
                         <GitHubIcon /> Sign in with GitHub
