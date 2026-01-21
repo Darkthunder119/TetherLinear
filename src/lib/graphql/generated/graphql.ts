@@ -20,16 +20,15 @@ export type Scalars = {
 
 export type CreateUserInput = {
     email: Scalars['String']['input'];
-    firebaseUser?: InputMaybe<Scalars['String']['input']>;
+    firebaseUser: Scalars['String']['input'];
     fullname?: InputMaybe<Scalars['String']['input']>;
-    username: Scalars['String']['input'];
+    username?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type Mutation = {
     __typename?: 'Mutation';
     createUser: User;
     deleteUser: Scalars['Boolean']['output'];
-    register: User;
     updateUser: User;
 };
 
@@ -41,12 +40,7 @@ export type MutationDeleteUserArgs = {
     firebaseUser: Scalars['String']['input'];
 };
 
-export type MutationRegisterArgs = {
-    idToken: Scalars['String']['input'];
-};
-
 export type MutationUpdateUserArgs = {
-    firebaseUser: Scalars['String']['input'];
     input: UpdateUserInput;
 };
 
@@ -72,7 +66,7 @@ export type QueryUsersArgs = {
 
 export type UpdateUserInput = {
     email?: InputMaybe<Scalars['String']['input']>;
-    firebaseUser?: InputMaybe<Scalars['String']['input']>;
+    firebaseUser: Scalars['String']['input'];
     fullname?: InputMaybe<Scalars['String']['input']>;
     username?: InputMaybe<Scalars['String']['input']>;
 };
@@ -150,7 +144,6 @@ export type CreateUserMutation = {
 };
 
 export type UpdateUserMutationVariables = Exact<{
-    firebaseUser?: Scalars['String']['input'];
     input: UpdateUserInput;
 }>;
 
@@ -173,24 +166,6 @@ export type DeleteUserMutationVariables = Exact<{
 }>;
 
 export type DeleteUserMutation = { __typename?: 'Mutation'; deleteUser: boolean };
-
-export type RegisterUserMutationVariables = Exact<{
-    idToken?: InputMaybe<Scalars['String']['input']>;
-}>;
-
-export type RegisterUserMutation = {
-    __typename?: 'Mutation';
-    register: {
-        __typename?: 'User';
-        createdAt: any;
-        email: string;
-        firebaseUser?: string | null;
-        fullname?: string | null;
-        id: string;
-        updatedAt: any;
-        username: string;
-    };
-};
 
 export const HelloDocument = {
     kind: 'Document',
@@ -387,12 +362,6 @@ export const UpdateUserDocument = {
             variableDefinitions: [
                 {
                     kind: 'VariableDefinition',
-                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'firebaseUser' } },
-                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } } },
-                    defaultValue: { kind: 'StringValue', value: '', block: false },
-                },
-                {
-                    kind: 'VariableDefinition',
                     variable: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
                     type: {
                         kind: 'NonNullType',
@@ -407,11 +376,6 @@ export const UpdateUserDocument = {
                         kind: 'Field',
                         name: { kind: 'Name', value: 'updateUser' },
                         arguments: [
-                            {
-                                kind: 'Argument',
-                                name: { kind: 'Name', value: 'firebaseUser' },
-                                value: { kind: 'Variable', name: { kind: 'Name', value: 'firebaseUser' } },
-                            },
                             {
                                 kind: 'Argument',
                                 name: { kind: 'Name', value: 'input' },
@@ -470,49 +434,3 @@ export const DeleteUserDocument = {
         },
     ],
 } as unknown as DocumentNode<DeleteUserMutation, DeleteUserMutationVariables>;
-export const RegisterUserDocument = {
-    kind: 'Document',
-    definitions: [
-        {
-            kind: 'OperationDefinition',
-            operation: 'mutation',
-            name: { kind: 'Name', value: 'RegisterUser' },
-            variableDefinitions: [
-                {
-                    kind: 'VariableDefinition',
-                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'idToken' } },
-                    type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
-                    defaultValue: { kind: 'StringValue', value: '', block: false },
-                },
-            ],
-            selectionSet: {
-                kind: 'SelectionSet',
-                selections: [
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'register' },
-                        arguments: [
-                            {
-                                kind: 'Argument',
-                                name: { kind: 'Name', value: 'idToken' },
-                                value: { kind: 'Variable', name: { kind: 'Name', value: 'idToken' } },
-                            },
-                        ],
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'createdAt' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'email' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'firebaseUser' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'fullname' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'updatedAt' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'username' } },
-                            ],
-                        },
-                    },
-                ],
-            },
-        },
-    ],
-} as unknown as DocumentNode<RegisterUserMutation, RegisterUserMutationVariables>;

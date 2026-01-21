@@ -38,8 +38,8 @@ mutation CreateUser($input: CreateUserInput!) {
     }
 }
 
-mutation UpdateUser($firebaseUser: String! = "", $input: UpdateUserInput!) {
-    updateUser(firebaseUser: $firebaseUser, input: $input) {
+mutation UpdateUser($input: UpdateUserInput!) {
+    updateUser(input: $input) {
         createdAt
         email
         firebaseUser
@@ -52,16 +52,4 @@ mutation UpdateUser($firebaseUser: String! = "", $input: UpdateUserInput!) {
 
 mutation DeleteUser($firebaseUser: String! = "") {
     deleteUser(firebaseUser: $firebaseUser)
-}
-
-mutation RegisterUser($idToken: String = "") {
-    register(idToken: $idToken) {
-        createdAt
-        email
-        firebaseUser
-        fullname
-        id
-        updatedAt
-        username
-    }
 }
