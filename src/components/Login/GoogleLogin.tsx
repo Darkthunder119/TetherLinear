@@ -1,10 +1,13 @@
 import { FC } from 'react';
 
 import { useNavigate } from 'react-router-dom';
+import { useMutation } from 'urql';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
 import auth from '@/lib/firebase';
+import { CreateUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
 
 import GoogleIcon from '../Decoration/GoogleIcon';
@@ -12,6 +15,8 @@ import GoogleIcon from '../Decoration/GoogleIcon';
 const GoogleLogin: FC = () => {
     const { signIn } = useAuth();
     const navigate = useNavigate();
+    const { toast } = useToast();
+    const [, createUser] = useMutation(CreateUserDocument);
 
     return (
         <div>
@@ -25,8 +30,27 @@ const GoogleLogin: FC = () => {
                         variant="outline"
                         className="bg-gray-50"
                         onClick={async () => {
-                            await signIn(auth, 'GOOGLE');
-                            navigate('/dashboard');
+                            const user = await signIn(auth, 'GOOGLE');
+
+                            if (user?.uid && user?.email) {
+                                await createUser({
+                                    input: {
+                                        firebaseUser: user.uid,
+                                        email: user.email,
+                                    },
+                                });
+                                toast({
+                                    title: 'Success',
+                                    description: `User created successfully, welcome ${user.displayName || 'User'}!`,
+                                });
+                                navigate('/dashboard');
+                            } else {
+                                toast({
+                                    title: 'Authentication Failed',
+                                    description: 'User authentication failed.',
+                                });
+                                navigate('/login');
+                            }
                         }}
                     >
                         <div className="flex items-center gap-2 cursor-pointer">

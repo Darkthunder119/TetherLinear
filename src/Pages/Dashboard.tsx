@@ -1,17 +1,8 @@
-import { useQuery } from 'urql';
-
 import Charts from '@/components/Charts/Charts';
-import { HelloDocument } from '@/lib/graphql/generated/graphql';
 
-const Dashboard = () => {
-    const [result] = useQuery({
-        query: HelloDocument,
-    });
-
-    return (
+const Dashboard = () => (
         <div className="flex flex-col">
             <h1 className="text-tetherBlue text-xl px-6 pt-6">Dashboard</h1>
-            <h2 className="text-shadesDarkMetal text-l px-6">{result.data?.hello}</h2>
             <h2 className="text-shadesDarkMetal text-l px-6">{new Date().toDateString()}</h2>
             <Charts
                 dataPie={[
@@ -114,6 +105,5 @@ const Dashboard = () => {
             />
         </div>
     );
-};
 
 export default Dashboard;

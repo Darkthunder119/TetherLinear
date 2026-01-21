@@ -9,7 +9,7 @@ import auth from '../firebase';
 
 type AuthContextType = {
     currentUser: User | null;
-    signIn: (auth: Auth, provider: string) => Promise<void>;
+    signIn: (auth: Auth, provider: string) => Promise<User | null>;
     signOut: () => Promise<void>;
 };
 
@@ -42,18 +42,22 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         return unsubscribe;
     }, []);
 
-    const signIn = async (auth: Auth, provider: string) => {
+    const signIn = async (auth: Auth, provider: string): Promise<User | null> => {
         try {
-            await signInWithPopup(auth, returnedProvider(provider));
+            const result = await signInWithPopup(auth, returnedProvider(provider));
+
+            return result.user;
         } catch (error) {
             toast({
                 title: 'An Error Occurred!',
                 description: `${error}`,
             });
+
+            return null;
         }
     };
 
-    const signOut = async () => {
+    const signOut = async (): Promise<void> => {
         try {
             await auth.signOut();
         } catch (error) {
