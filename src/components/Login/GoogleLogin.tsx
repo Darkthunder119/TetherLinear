@@ -42,11 +42,13 @@ const GoogleLogin: FC = () => {
 
                                 if (result.error?.message) {
                                     toast({
+                                        toastType: 'error',
                                         title: 'Error',
                                         description: result.error.message,
                                     });
                                 } else {
                                     toast({
+                                        toastType: 'success',
                                         title: 'Success',
                                         description: `User created successfully, welcome ${user.displayName || 'User'}!`,
                                     });
@@ -55,6 +57,7 @@ const GoogleLogin: FC = () => {
                                 navigate('/dashboard');
                             } else {
                                 toast({
+                                    toastType: 'error',
                                     title: 'Authentication Failed',
                                     description: 'User authentication failed.',
                                 });
