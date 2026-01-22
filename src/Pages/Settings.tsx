@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { useToast } from '@/hooks/use-toast';
 import { UpdateUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
+import { useUser } from '@/lib/helpers/useUser';
 
 const updateUserSchema = z.object({
     username: z.string().min(1, 'Username is required').max(50, 'Username must be 50 characters or less'),
@@ -21,6 +22,7 @@ type UpdateUserFormData = z.infer<typeof updateUserSchema>;
 
 const Settings: FC = () => {
     const { currentUser } = useAuth();
+    const { user } = useUser();
     const { toast } = useToast();
     const [, updateUser] = useMutation(UpdateUserDocument);
 
@@ -32,9 +34,9 @@ const Settings: FC = () => {
     } = useForm<UpdateUserFormData>({
         resolver: zodResolver(updateUserSchema),
         defaultValues: {
-            username: '',
-            email: currentUser?.email || '',
-            fullname: currentUser?.displayName || '',
+            username: user?.username || '',
+            email: user?.email || '',
+            fullname: user?.fullname || '',
         },
     });
 

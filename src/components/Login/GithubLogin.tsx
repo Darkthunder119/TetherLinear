@@ -9,17 +9,19 @@ import auth from '@/lib/firebase';
 import { CreateUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
 import { handleCreateUser } from '@/lib/helpers/userCreationOnLogin';
+import { useUser } from '@/lib/helpers/useUser';
 
 import GitHubIcon from '../Decoration/GitHubIcon';
 import { Button } from '../ui/button';
 
 const GithubLogin: FC = () => {
     const { signIn } = useAuth();
+    const { setUser } = useUser();
     const navigate = useNavigate();
     const { toast } = useToast();
     const client = useClient();
     const [, createUser] = useMutation(CreateUserDocument);
-    const onCreateUser = handleCreateUser({ toast, navigate });
+    const onCreateUser = handleCreateUser({ toast, navigate, setUser });
 
     return (
         <div>

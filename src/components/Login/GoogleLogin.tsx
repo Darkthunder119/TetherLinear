@@ -10,15 +10,17 @@ import auth from '@/lib/firebase';
 import { CreateUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
 import { handleCreateUser } from '@/lib/helpers/userCreationOnLogin';
+import { useUser } from '@/lib/helpers/useUser';
 
 import GoogleIcon from '../Decoration/GoogleIcon';
 
 const GoogleLogin: FC = () => {
     const { signIn } = useAuth();
+    const { setUser } = useUser();
     const navigate = useNavigate();
     const { toast } = useToast();
     const client = useClient();
-    const onCreateUser = handleCreateUser({ toast, navigate });
+    const onCreateUser = handleCreateUser({ toast, navigate, setUser });
     const [, createUser] = useMutation(CreateUserDocument);
 
     return (

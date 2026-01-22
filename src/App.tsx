@@ -3,6 +3,7 @@ import { Provider } from 'urql';
 
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/lib/context/AuthContext';
+import { UserProvider } from '@/lib/context/UserContext';
 import { client } from '@/lib/urqlClient';
 import Dashboard from '@/Pages/Dashboard';
 import Error from '@/Pages/Error';
@@ -38,8 +39,10 @@ const router = createBrowserRouter([
 const App = () => (
     <AuthProvider>
         <Provider value={client}>
-            <RouterProvider router={router} />
-            <Toaster />
+            <UserProvider>
+                <RouterProvider router={router} />
+                <Toaster />
+            </UserProvider>
         </Provider>
     </AuthProvider>
 );

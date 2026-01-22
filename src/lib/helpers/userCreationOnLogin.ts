@@ -1,16 +1,18 @@
 import { Client, OperationResult } from 'urql';
 
 import type { ToastFunction } from '@/hooks/use-toast';
+import type { User } from '@/lib/constants/types';
 import type { CreateUserMutation, CreateUserMutationVariables } from '@/lib/graphql/generated/graphql';
 import { GetUserDocument } from '@/lib/graphql/generated/graphql';
 
 interface HandleCreateUserParams {
     toast: ToastFunction;
     navigate: (path: string) => void;
+    setUser: (user: User | null) => void;
 }
 
 export const handleCreateUser =
-    ({ toast, navigate }: HandleCreateUserParams) =>
+    ({ toast, navigate, setUser }: HandleCreateUserParams) =>
     async (
         client: Client,
         createUser: (variables: CreateUserMutationVariables) => Promise<OperationResult<CreateUserMutation>>,
@@ -27,10 +29,21 @@ export const handleCreateUser =
 
         if (userCheckResult.data?.user) {
             // User exists, welcome them back
+            const userData = userCheckResult.data.user;
+
+            setUser({
+                id: userData.id,
+                username: userData.username,
+                email: userData.email,
+                fullname: userData?.fullname || '',
+                firebaseUser: userData?.firebaseUser || '',
+                createdAt: userData.createdAt,
+                updatedAt: userData.updatedAt,
+            });
             toast({
                 toastType: 'success',
                 title: 'Welcome Back!',
-                description: `Welcome back, ${userCheckResult.data.user.fullname || displayName || 'User'}!`,
+                description: `Welcome back, ${userData.fullname || displayName || 'User'}!`,
             });
             navigate('/dashboard');
 
@@ -51,7 +64,19 @@ export const handleCreateUser =
                 title: 'Error',
                 description: result.error.message,
             });
-        } else {
+        } else if (result.data?.createUser) {
+            // Store the newly created user
+            const userData = result.data.createUser;
+
+            setUser({
+                id: userData.id,
+                username: userData.username,
+                email: userData.email,
+                fullname: userData?.fullname || '',
+                firebaseUser: userData?.firebaseUser || '',
+                createdAt: userData.createdAt,
+                updatedAt: userData.updatedAt,
+            });
             toast({
                 toastType: 'success',
                 title: 'Success',
