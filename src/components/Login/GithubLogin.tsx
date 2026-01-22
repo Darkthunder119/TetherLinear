@@ -6,7 +6,7 @@ import { useMutation, useClient } from 'urql';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import auth from '@/lib/firebase';
-import { CreateUserDocument, GetUserDocument } from '@/lib/graphql/generated/graphql';
+import { CreateUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
 import { handleCreateUser } from '@/lib/helpers/userCreationOnLogin';
 
