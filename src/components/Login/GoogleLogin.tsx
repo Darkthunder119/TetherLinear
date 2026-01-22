@@ -1,7 +1,7 @@
 import { FC } from 'react';
 
 import { useNavigate } from 'react-router-dom';
-import { useMutation } from 'urql';
+import { useMutation, useClient } from 'urql';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -17,6 +17,7 @@ const GoogleLogin: FC = () => {
     const { signIn } = useAuth();
     const navigate = useNavigate();
     const { toast } = useToast();
+    const client = useClient();
     const onCreateUser = handleCreateUser({ toast, navigate });
     const [, createUser] = useMutation(CreateUserDocument);
 
@@ -35,7 +36,7 @@ const GoogleLogin: FC = () => {
                             const user = await signIn(auth, 'GOOGLE');
 
                             if (user?.uid && user?.email) {
-                                await onCreateUser(createUser, user.uid, user.email, user.displayName);
+                                await onCreateUser(client, createUser, user.uid, user.email, user.displayName);
                             } else {
                                 toast({
                                     toastType: 'error',

@@ -1,12 +1,12 @@
 import { FC } from 'react';
 
 import { useNavigate } from 'react-router-dom';
-import { useMutation } from 'urql';
+import { useMutation, useClient } from 'urql';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import auth from '@/lib/firebase';
-import { CreateUserDocument } from '@/lib/graphql/generated/graphql';
+import { CreateUserDocument, GetUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
 import { handleCreateUser } from '@/lib/helpers/userCreationOnLogin';
 
@@ -17,6 +17,7 @@ const GithubLogin: FC = () => {
     const { signIn } = useAuth();
     const navigate = useNavigate();
     const { toast } = useToast();
+    const client = useClient();
     const [, createUser] = useMutation(CreateUserDocument);
     const onCreateUser = handleCreateUser({ toast, navigate });
 
@@ -34,7 +35,7 @@ const GithubLogin: FC = () => {
                             const user = await signIn(auth, 'GITHUB');
 
                             if (user?.uid && user?.email) {
-                                await onCreateUser(createUser, user.uid, user.email, user.displayName);
+                                await onCreateUser(client, createUser, user.uid, user.email, user.displayName);
                             } else {
                                 toast({
                                     toastType: 'error',
