@@ -8,6 +8,7 @@ import Dashboard from '@/Pages/Dashboard';
 import Error from '@/Pages/Error';
 import HomePage from '@/Pages/HomePage';
 import LoggedOut from '@/Pages/LoggedOut';
+import Settings from '@/Pages/Settings';
 
 // Router configuration
 const router = createBrowserRouter([
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
                 index: true,
                 path: 'dashboard',
                 element: <Dashboard />,
+            },
+            {
+                path: 'settings',
+                element: <Settings />,
             },
         ],
     },
