@@ -22,7 +22,7 @@ type UpdateUserFormData = z.infer<typeof updateUserSchema>;
 
 const Settings: FC = () => {
     const { currentUser } = useAuth();
-    const { user } = useUser();
+    const { user, setUser } = useUser();
     const { toast } = useToast();
     const [, updateUser] = useMutation(UpdateUserDocument);
 
@@ -77,7 +77,20 @@ const Settings: FC = () => {
                 title: 'Error',
                 description: result.error.message,
             });
-        } else {
+        } else if (result.data?.updateUser) {
+            // Update context with new data
+            const userData = result.data.updateUser;
+
+            setUser({
+                id: userData.id,
+                username: userData.username,
+                email: userData.email,
+                fullname: userData.fullname || '',
+                firebaseUser: userData.firebaseUser || '',
+                createdAt: userData.createdAt,
+                updatedAt: userData.updatedAt,
+            });
+
             toast({
                 toastType: 'success',
                 title: 'Success',
