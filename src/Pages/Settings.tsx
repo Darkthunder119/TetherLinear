@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -39,6 +39,17 @@ const Settings: FC = () => {
             fullname: user?.fullname || '',
         },
     });
+
+    // Reset form when user data arrives
+    useEffect(() => {
+        if (user) {
+            reset({
+                username: user.username || '',
+                email: user.email || '',
+                fullname: user.fullname || '',
+            });
+        }
+    }, [user, reset]);
 
     const onSubmit = async (data: UpdateUserFormData) => {
         if (!currentUser?.uid) {
