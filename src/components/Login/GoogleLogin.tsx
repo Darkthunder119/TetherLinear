@@ -15,12 +15,12 @@ import { useUser } from '@/lib/helpers/useUser';
 import GoogleIcon from '../Decoration/GoogleIcon';
 
 const GoogleLogin: FC = () => {
-    const { signIn } = useAuth();
+    const { signIn, signOut } = useAuth();
     const { setUser } = useUser();
     const navigate = useNavigate();
     const { toast } = useToast();
     const client = useClient();
-    const onCreateUser = handleCreateUser({ toast, navigate, setUser });
+    const onCreateUser = handleCreateUser({ toast, navigate, setUser, signOut });
     const [, createUser] = useMutation(CreateUserDocument);
 
     return (
@@ -45,7 +45,8 @@ const GoogleLogin: FC = () => {
                                     title: 'Authentication Failed',
                                     description: 'User authentication failed.',
                                 });
-                                navigate('/login');
+                                await signOut();
+                                navigate('/');
                             }
                         }}
                     >

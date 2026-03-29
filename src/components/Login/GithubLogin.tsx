@@ -15,13 +15,13 @@ import GitHubIcon from '../Decoration/GitHubIcon';
 import { Button } from '../ui/button';
 
 const GithubLogin: FC = () => {
-    const { signIn } = useAuth();
+    const { signIn, signOut } = useAuth();
     const { setUser } = useUser();
     const navigate = useNavigate();
     const { toast } = useToast();
     const client = useClient();
     const [, createUser] = useMutation(CreateUserDocument);
-    const onCreateUser = handleCreateUser({ toast, navigate, setUser });
+    const onCreateUser = handleCreateUser({ toast, navigate, setUser, signOut });
 
     return (
         <div>
@@ -44,7 +44,8 @@ const GithubLogin: FC = () => {
                                     title: 'Authentication Failed',
                                     description: 'User authentication failed.',
                                 });
-                                navigate('/login');
+                                await signOut();
+                                navigate('/');
                             }
                         }}
                     >

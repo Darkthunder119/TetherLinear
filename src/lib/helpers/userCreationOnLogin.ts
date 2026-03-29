@@ -9,10 +9,11 @@ interface HandleCreateUserParams {
     toast: ToastFunction;
     navigate: (path: string) => void;
     setUser: (user: User | null) => void;
+    signOut: () => Promise<void>;
 }
 
 export const handleCreateUser =
-    ({ toast, navigate, setUser }: HandleCreateUserParams) =>
+    ({ toast, navigate, setUser, signOut }: HandleCreateUserParams) =>
     async (
         client: Client,
         createUser: (variables: CreateUserMutationVariables) => Promise<OperationResult<CreateUserMutation>>,
@@ -26,6 +27,18 @@ export const handleCreateUser =
                 firebaseUser,
             })
             .toPromise();
+
+        if (userCheckResult.error?.message) {
+            toast({
+                toastType: 'error',
+                title: 'Error',
+                description: userCheckResult.error.message,
+            });
+            await signOut();
+            navigate('/');
+
+            return;
+        }
 
         if (userCheckResult.data?.user) {
             // User exists, welcome them back
@@ -64,6 +77,8 @@ export const handleCreateUser =
                 title: 'Error',
                 description: result.error.message,
             });
+            await signOut();
+            navigate('/');
         } else if (result.data?.createUser) {
             // Store the newly created user
             const userData = result.data.createUser;
