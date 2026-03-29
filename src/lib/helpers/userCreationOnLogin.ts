@@ -82,7 +82,6 @@ export const handleCreateUser =
                 title: 'Success',
                 description: `User created successfully, welcome ${displayName || 'User'}!`,
             });
+            navigate('/dashboard');
         }
-
-        navigate('/dashboard');
     };
