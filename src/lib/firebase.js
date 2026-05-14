@@ -1,3 +1,4 @@
+import { getAnalytics } from 'firebase/analytics';
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import { browserLocalPersistence, getAuth } from 'firebase/auth';
 
@@ -13,6 +14,7 @@ if (getApps().length) {
     app = getApp();
 } else {
     app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
 }
 
 const auth = getAuth(app);

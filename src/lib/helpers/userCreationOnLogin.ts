@@ -1,3 +1,4 @@
+import { getAnalytics, logEvent } from 'firebase/analytics';
 import { Client, OperationResult } from 'urql';
 
 import type { ToastFunction } from '@/hooks/use-toast';
@@ -21,6 +22,7 @@ export const handleCreateUser =
         email: string,
         displayName: string | null,
     ) => {
+        const analytics = getAnalytics();
         // Check if user already exists
         const userCheckResult = await client
             .query(GetUserDocument, {
@@ -57,6 +59,10 @@ export const handleCreateUser =
                 toastType: 'success',
                 title: 'Welcome Back!',
                 description: `Welcome back, ${userData.fullname || displayName || 'User'}!`,
+            });
+
+            logEvent(analytics, 'user_login', {
+                method: 'firebase',
             });
             navigate('/dashboard');
 
@@ -96,6 +102,9 @@ export const handleCreateUser =
                 toastType: 'success',
                 title: 'Success',
                 description: `User created successfully, welcome ${displayName || 'User'}!`,
+            });
+            logEvent(analytics, 'user_signup_created', {
+                method: 'firebase',
             });
             navigate('/dashboard');
         }
