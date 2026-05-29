@@ -10,7 +10,7 @@ jobs:
     build_and_deploy:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v6.0.2
             - name: Install Dependencies
               run: yarn
             - name: Add Env Variables and Build
@@ -21,7 +21,7 @@ jobs:
                   VITE_GRAPHQL_URL: ${{vars.VITE_GRAPHQL_URL}}
                   VITE_FIREBASE_APP_ID: ${{vars.VITE_FIREBASE_APP_ID}}
               run: yarn run build
-            - uses: FirebaseExtended/action-hosting-deploy@v0
+            - uses: FirebaseExtended/action-hosting-deploy@v0.10.0
               with:
                   repoToken: '${{ secrets.GITHUB_TOKEN }}'
                   firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_TETHERMSFT }}'
