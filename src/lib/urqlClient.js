@@ -6,7 +6,6 @@ const tokenFetch = async (url, options) => {
     const token = await auth.currentUser?.getIdToken();
 
     const headers = {
-        'content-type': 'application/json',
         ...options?.headers,
     };
 
