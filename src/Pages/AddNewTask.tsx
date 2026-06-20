@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import Sidebar from '@/components/Sidebar/Sidebar';
+import TopBar from '@/components/TopBar/TopBar';
 import { Button } from '@/components/ui/button';
 
 const AddNewTask = () => {
@@ -21,9 +22,10 @@ const AddNewTask = () => {
     return (
         <div>
             <Sidebar activePage="new-ticket" />
-            <main className="ml-0 md:ml-64 pt-16 min-h-screen p-6 md:p-8 flex flex-col items-center">
-                <div className="w-full max-w-3xl mb-8">
-                    <nav className="flex items-center gap-2 text-label-md text-on-surface-variant mb-2">
+            <TopBar title="Create Ticket" />
+            <main className="ml-0 md:ml-64 min-h-screen pt-24 px-6 md:px-8">
+                <div className="mb-8">
+                    <nav className="flex items-center gap-2 text-label-md text-on-surface-variant mb-4">
                         <span>Projects</span>
                         <span className="material-symbols-outlined text-sm">chevron_right</span>
                         <span>Mobile App v2</span>
@@ -33,7 +35,7 @@ const AddNewTask = () => {
                     <h2 className="font-headline-xl text-headline-xl text-on-surface">Create Ticket</h2>
                 </div>
 
-                <form className="w-full max-w-3xl space-y-6" onSubmit={handleSubmit}>
+                <form className="space-y-8" onSubmit={handleSubmit}>
                     {/* Section 1: Core Details */}
                     <div className="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl shadow-sm space-y-6">
                         {/* Title Field */}

@@ -6,7 +6,6 @@ import { AuthProvider } from '@/lib/context/AuthContext';
 import { UserProvider } from '@/lib/context/UserContext';
 import { client } from '@/lib/urqlClient';
 import AddNewTask from '@/Pages/AddNewTask';
-import Dashboard from '@/Pages/Dashboard';
 import Error from '@/Pages/Error';
 import HomePage from '@/Pages/HomePage';
 import KanbanBoard from '@/Pages/KanbanBoard';

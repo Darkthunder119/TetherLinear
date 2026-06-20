@@ -3,6 +3,7 @@ import { FC } from 'react';
 import { Link } from 'react-router-dom';
 
 import Sidebar from '@/components/Sidebar/Sidebar';
+import TopBar from '@/components/TopBar/TopBar';
 
 const SprintDashboard: FC = () => {
     const teamMembers = [
@@ -97,30 +98,7 @@ const SprintDashboard: FC = () => {
             <Sidebar activePage="dashboard" />
 
             {/* Top Navigation */}
-            <header className="fixed top-0 right-0 z-40 bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-8 ml-64 left-0">
-                <div className="flex items-center gap-6">
-                    <h1 className="font-headline-md text-headline-md font-bold text-primary">Sprint Dashboard</h1>
-                    <div className="hidden md:flex items-center bg-surface-container rounded-lg px-3 py-1.5 border border-outline-variant">
-                        <span className="material-symbols-outlined text-outline text-sm">search</span>
-                        <input
-                            className="bg-transparent border-none focus:ring-0 text-body-sm w-64"
-                            placeholder="Search tickets, people, or tags..."
-                            type="text"
-                        />
-                    </div>
-                </div>
-                <div className="flex items-center gap-4">
-                    <button className="p-2 text-on-surface-variant hover:text-primary transition-all">
-                        <span className="material-symbols-outlined">notifications</span>
-                    </button>
-                    <button className="p-2 text-on-surface-variant hover:text-primary transition-all">
-                        <span className="material-symbols-outlined">help</span>
-                    </button>
-                    <div className="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
-                        <img className="w-full h-full object-cover" src={teamMembers[0].avatar} alt="User" />
-                    </div>
-                </div>
-            </header>
+            <TopBar title="Sprint Dashboard" userAvatar={teamMembers[0].avatar} />
 
             {/* Main Content */}
             <main className="ml-64 pt-16 min-h-screen">
