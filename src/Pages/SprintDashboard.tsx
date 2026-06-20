@@ -147,7 +147,7 @@ const SprintDashboard: FC = () => {
                             <div className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
                                 <div className="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
                                     <h3 className="font-headline-md text-primary">Tickets Owned by People</h3>
-                                    <button className="text-body-sm text-primary font-semibold hover:underline">
+                                    <button className="text-body-sm text-primary font-semibold hover:underline cursor-pointer">
                                         View All Team
                                     </button>
                                 </div>
@@ -388,7 +388,7 @@ const SprintDashboard: FC = () => {
                                         </div>
                                     ))}
                                 </div>
-                                <button className="w-full py-4 text-body-sm text-on-surface-variant font-semibold hover:bg-surface-container transition-colors border-t border-outline-variant">
+                                <button className="w-full py-4 text-body-sm text-on-surface-variant font-semibold hover:bg-surface-container transition-colors border-t border-outline-variant cursor-pointer">
                                     Load more activity
                                 </button>
                             </div>
@@ -398,7 +398,7 @@ const SprintDashboard: FC = () => {
             </main>
 
             {/* FAB */}
-            <button className="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform active:scale-95 z-50">
+            <button className="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform active:scale-95 z-50 cursor-pointer">
                 <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>
                     add
                 </span>

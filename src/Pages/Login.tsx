@@ -35,7 +35,7 @@ const Login: FC = () => (
                 </nav>
 
                 {/* CTA Button */}
-                <Button className="bg-primary text-on-primary hover:bg-opacity-90 rounded-full px-6">
+                <Button className="bg-primary text-on-primary hover:bg-opacity-90 rounded-full px-6 cursor-pointer">
                     Get Started
                 </Button>
             </div>
@@ -143,7 +143,10 @@ const Login: FC = () => (
                             </li>
                         </ul>
 
-                        <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                        <Button
+                            variant="outline"
+                            className="w-full border-primary text-primary hover:bg-primary/5 cursor-pointer"
+                        >
                             Select Monthly
                         </Button>
                     </div>
@@ -195,7 +198,7 @@ const Login: FC = () => (
                             </li>
                         </ul>
 
-                        <Button className="w-full bg-primary text-on-primary hover:bg-opacity-95 shadow-md">
+                        <Button className="w-full bg-primary text-on-primary hover:bg-opacity-95 shadow-md cursor-pointer">
                             Select Annual
                         </Button>
                     </div>
@@ -234,7 +237,10 @@ const Login: FC = () => (
                             </li>
                         </ul>
 
-                        <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                        <Button
+                            variant="outline"
+                            className="w-full border-primary text-primary hover:bg-primary/5 cursor-pointer"
+                        >
                             Select Premium
                         </Button>
                     </div>

@@ -32,10 +32,10 @@ const TopBar: React.FC<TopBarProps> = ({ title, userAvatar }) => {
                 </div>
             </div>
             <div className="flex items-center gap-4">
-                <button className="p-2 text-on-surface-variant hover:text-primary transition-all">
+                <button className="p-2 text-on-surface-variant hover:text-primary transition-all cursor-pointer">
                     <span className="material-symbols-outlined">notifications</span>
                 </button>
-                <button className="p-2 text-on-surface-variant hover:text-primary transition-all">
+                <button className="p-2 text-on-surface-variant hover:text-primary transition-all cursor-pointer">
                     <span className="material-symbols-outlined">help</span>
                 </button>
                 <div className="hidden sm:flex items-center gap-3 pl-4 border-l border-outline-variant">
@@ -57,7 +57,7 @@ const TopBar: React.FC<TopBarProps> = ({ title, userAvatar }) => {
                         variant="ghost"
                         size="sm"
                         onClick={handleLogout}
-                        className="text-on-surface hover:text-error ml-4"
+                        className="text-on-surface hover:text-error ml-4 cursor-pointer"
                     >
                         Logout
                     </Button>

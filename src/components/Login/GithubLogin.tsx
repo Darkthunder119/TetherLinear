@@ -33,6 +33,7 @@ const GithubLogin: FC = () => {
                 <CardContent>
                     <Button
                         variant="outline"
+                        className="cursor-pointer"
                         onClick={async () => {
                             const user = await signIn(auth, 'GITHUB');
 

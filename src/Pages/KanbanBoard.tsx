@@ -1,3 +1,5 @@
+import Sidebar from '@/components/Sidebar/Sidebar';
+import TopBar from '@/components/TopBar/TopBar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -71,8 +73,10 @@ const KanbanBoard = () => {
     );
 
     return (
-        <div className="min-h-screen bg-surface">
-            <div className="max-w-full mx-auto px-4 lg:px-8 py-8">
+        <div>
+            <Sidebar activePage="kanban" />
+            <TopBar title="Kanban Board" />
+            <main className="ml-0 md:ml-64 min-h-screen pt-24 px-6 md:px-8">
                 {/* Header */}
                 <div className="mb-8">
                     <h1 className="text-headline-xl text-on-surface mb-2">Sprint Kanban Board</h1>
@@ -85,7 +89,7 @@ const KanbanBoard = () => {
                         <Column key={columnName} title={columnName} tasks={tasks} />
                     ))}
                 </div>
-            </div>
+            </main>
         </div>
     );
 };

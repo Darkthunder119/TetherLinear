@@ -67,19 +67,34 @@ const AddNewTask = () => {
                             </label>
                             <div className="border border-outline-variant rounded-lg overflow-hidden focus-within:border-primary transition-all">
                                 <div className="flex items-center gap-1 p-2 bg-surface-container-low border-b border-outline-variant">
-                                    <button className="p-1 hover:bg-surface-container-high rounded" type="button">
+                                    <button
+                                        className="p-1 hover:bg-surface-container-high rounded cursor-pointer"
+                                        type="button"
+                                    >
                                         <span className="material-symbols-outlined text-xl">format_bold</span>
                                     </button>
-                                    <button className="p-1 hover:bg-surface-container-high rounded" type="button">
+                                    <button
+                                        className="p-1 hover:bg-surface-container-high rounded cursor-pointer"
+                                        type="button"
+                                    >
                                         <span className="material-symbols-outlined text-xl">format_italic</span>
                                     </button>
-                                    <button className="p-1 hover:bg-surface-container-high rounded" type="button">
+                                    <button
+                                        className="p-1 hover:bg-surface-container-high rounded cursor-pointer"
+                                        type="button"
+                                    >
                                         <span className="material-symbols-outlined text-xl">format_list_bulleted</span>
                                     </button>
-                                    <button className="p-1 hover:bg-surface-container-high rounded" type="button">
+                                    <button
+                                        className="p-1 hover:bg-surface-container-high rounded cursor-pointer"
+                                        type="button"
+                                    >
                                         <span className="material-symbols-outlined text-xl">link</span>
                                     </button>
-                                    <button className="p-1 hover:bg-surface-container-high rounded" type="button">
+                                    <button
+                                        className="p-1 hover:bg-surface-container-high rounded cursor-pointer"
+                                        type="button"
+                                    >
                                         <span className="material-symbols-outlined text-xl">code</span>
                                     </button>
                                 </div>

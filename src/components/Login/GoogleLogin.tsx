@@ -48,7 +48,7 @@ const GoogleLogin: FC<GoogleLoginProps> = ({ simple = false }) => {
             <button
                 type="button"
                 onClick={handleClick}
-                className="w-full border border-outline-variant text-on-surface font-label-md py-3 rounded-lg hover:bg-surface-container-low transition-all flex items-center justify-center gap-3"
+                className="w-full border border-outline-variant text-on-surface font-label-md py-3 rounded-lg hover:bg-surface-container-low transition-all flex items-center justify-center gap-3 cursor-pointer"
             >
                 <GoogleIcon className="w-5 h-5" />
                 Continue with Google
@@ -64,7 +64,7 @@ const GoogleLogin: FC<GoogleLoginProps> = ({ simple = false }) => {
                     <CardDescription>Use your Google Account to Login</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Button variant="outline" className="bg-gray-50" onClick={handleClick}>
+                    <Button variant="outline" className="bg-gray-50 cursor-pointer" onClick={handleClick}>
                         <div className="flex items-center gap-2 cursor-pointer">
                             <GoogleIcon />
                             <span>Sign in with Google</span>
