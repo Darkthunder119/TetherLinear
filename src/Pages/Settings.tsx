@@ -7,8 +7,6 @@ import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { UpdateUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
@@ -42,6 +40,7 @@ const Settings: FC = () => {
         },
     });
 
+    // Reset form when user data arrives
     useEffect(() => {
         if (user) {
             reset({
@@ -79,6 +78,7 @@ const Settings: FC = () => {
                 description: result.error.message,
             });
         } else if (result.data?.updateUser) {
+            // Update context with new data
             const userData = result.data.updateUser;
 
             setUser({
@@ -101,57 +101,63 @@ const Settings: FC = () => {
     };
 
     return (
-        <div className="flex-1 overflow-auto">
-            <div className="p-8 max-w-2xl">
-                <div className="mb-8">
-                    <h1 className="text-headline-lg text-on-surface mb-2">Settings</h1>
-                    <p className="text-body-md text-on-surface-variant">Update your profile information</p>
-                </div>
+        <div className="p-8 max-w-2xl">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Settings</CardTitle>
+                    <CardDescription>Update your profile information</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Username</label>
+                            <input
+                                type="text"
+                                {...register('username')}
+                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tetherBlue"
+                                placeholder="Enter username"
+                            />
+                            {errors.username && (
+                                <span className="text-red-500 text-sm mt-1 block">{errors.username.message}</span>
+                            )}
+                        </div>
 
-                <Card>
-                    <CardContent className="pt-6">
-                        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                            <div className="space-y-2">
-                                <Label htmlFor="fullname">Full Name</Label>
-                                <Input id="fullname" {...register('fullname')} placeholder="Enter your full name" />
-                                {errors.fullname && (
-                                    <span className="text-error text-body-sm">{errors.fullname.message}</span>
-                                )}
-                            </div>
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Email</label>
+                            <input
+                                type="email"
+                                {...register('email')}
+                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tetherBlue"
+                                placeholder="Enter email"
+                            />
+                            {errors.email && (
+                                <span className="text-red-500 text-sm mt-1 block">{errors.email.message}</span>
+                            )}
+                        </div>
 
-                            <div className="space-y-2">
-                                <Label htmlFor="email">Email</Label>
-                                <Input
-                                    id="email"
-                                    type="email"
-                                    {...register('email')}
-                                    placeholder="Enter your email address"
-                                />
-                                {errors.email && (
-                                    <span className="text-error text-body-sm">{errors.email.message}</span>
-                                )}
-                            </div>
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Full Name</label>
+                            <input
+                                type="text"
+                                {...register('fullname')}
+                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tetherBlue"
+                                placeholder="Enter full name"
+                            />
+                            {errors.fullname && (
+                                <span className="text-red-500 text-sm mt-1 block">{errors.fullname.message}</span>
+                            )}
+                        </div>
 
-                            <div className="space-y-2">
-                                <Label htmlFor="username">Username</Label>
-                                <Input id="username" {...register('username')} placeholder="Enter your username" />
-                                {errors.username && (
-                                    <span className="text-error text-body-sm">{errors.username.message}</span>
-                                )}
-                            </div>
-
-                            <div className="flex gap-3 pt-4 border-t border-border">
-                                <Button type="submit" disabled={isSubmitting}>
-                                    {isSubmitting ? 'Saving...' : 'Save Changes'}
-                                </Button>
-                                <Button type="button" variant="outline">
-                                    Cancel
-                                </Button>
-                            </div>
-                        </form>
-                    </CardContent>
-                </Card>
-            </div>
+                        <Button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="w-full bg-tetherBlue hover:bg-tetherDarkBlue"
+                        >
+                            {isSubmitting ? 'Saving...' : 'Save Changes'}
+                        </Button>
+                    </form>
+                </CardContent>
+            </Card>
         </div>
     );
 };
