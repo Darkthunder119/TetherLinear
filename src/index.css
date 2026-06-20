@@ -81,6 +81,39 @@
 
 /* Tether Design System - Elevation & Shadows */
 @layer utilities {
+  /* Font Utility Classes */
+  .font-headline-xl {
+    font-family: var(--font-heading);
+  }
+
+  .font-headline-lg {
+    font-family: var(--font-heading);
+  }
+
+  .font-headline-md {
+    font-family: var(--font-heading);
+  }
+
+  .font-body-lg {
+    font-family: var(--font-sans);
+  }
+
+  .font-body-md {
+    font-family: var(--font-sans);
+  }
+
+  .font-body-sm {
+    font-family: var(--font-sans);
+  }
+
+  .font-label-md {
+    font-family: var(--font-sans);
+  }
+
+  .font-mono-sm {
+    font-family: var(--font-mono);
+  }
+
   /* Surface Elevation Levels */
   .surface-0 {
     background-color: var(--color-background);
