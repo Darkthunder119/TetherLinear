@@ -11,8 +11,11 @@ import {
     Cell,
 } from 'recharts';
 
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+
 
 const SprintDashboard = () => {
     const sprintData = {
@@ -25,7 +28,14 @@ const SprintDashboard = () => {
         velocity: 42,
     };
 
-    const taskData = [
+    const teamMembers = [
+        { id: 1, name: 'Elena Rodriguez', role: 'Senior Frontend', tasks: 8 },
+        { id: 2, name: 'Marcus Chen', role: 'Backend Lead', tasks: 5 },
+        { id: 3, name: 'Sarah Jenkins', role: 'Full Stack', tasks: 12 },
+        { id: 4, name: 'Alex Rivera', role: 'Engineer', tasks: 14 },
+    ];
+
+    const productivityData = [
         { name: 'Mon', value: 8 },
         { name: 'Tue', value: 12 },
         { name: 'Wed', value: 10 },
@@ -35,22 +45,22 @@ const SprintDashboard = () => {
         { name: 'Sun', value: 4 },
     ];
 
-    const taskStatusData = [
+    const taskDistribution = [
         { name: 'Completed', value: 34, color: '#00a86b' },
         { name: 'In Progress', value: 12, color: '#ffc006' },
         { name: 'To Do', value: 4, color: '#64748b' },
     ];
 
-    const teamMembers = [
-        { id: 1, name: 'Alice Chen', role: 'Frontend', tasks: 8, status: 'active' },
-        { id: 2, name: 'Bob Smith', role: 'Backend', tasks: 12, status: 'active' },
-        { id: 3, name: 'Carol Johnson', role: 'DevOps', tasks: 5, status: 'active' },
-        { id: 4, name: 'David Lee', role: 'QA', tasks: 9, status: 'active' },
+    const recentActivity = [
+        { id: 1, user: 'Elena Rodriguez', action: 'updated TK-1567', time: '2 hours ago' },
+        { id: 2, user: 'Sydnee', action: 'saved publicly on TK-1567', time: '3 hours ago' },
+        { id: 3, user: 'Marcus Chen', action: 'completed on TK-4589', time: 'Yesterday' },
+        { id: 4, user: 'Sarah Jenkins', action: 'assigned', time: '2 days ago' },
     ];
 
     return (
-        <div className="min-h-screen bg-surface">
-            <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-8">
+        <div className="flex-1 overflow-auto">
+            <div className="p-8">
                 {/* Header */}
                 <div className="mb-8">
                     <h1 className="text-headline-xl text-on-surface mb-2">{sprintData.name}</h1>
@@ -59,69 +69,124 @@ const SprintDashboard = () => {
                     </p>
                 </div>
 
-                {/* Key Metrics Row */}
+                {/* Sprint Overview Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-                    {/* Sprint Progress */}
                     <Card>
                         <CardHeader className="pb-2">
-                            <CardTitle className="text-headline-md">Progress</CardTitle>
+                            <CardTitle className="text-headline-md text-primary">{sprintData.progress}%</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold text-primary">{sprintData.progress}%</div>
-                            <div className="w-full bg-surface-container rounded-full h-2 mt-3">
-                                <div
-                                    className="bg-primary rounded-full h-2 transition-all"
-                                    style={{ width: `${sprintData.progress}%` }}
-                                />
+                            <p className="text-body-sm text-on-surface-variant">Progress</p>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-headline-md">{sprintData.completedTasks}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-body-sm text-on-surface-variant">Tasks Completed</p>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-headline-md">{sprintData.velocity}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-body-sm text-on-surface-variant">Sprint Velocity</p>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-headline-md">68%</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-body-sm text-on-surface-variant">On Track</p>
+                        </CardContent>
+                    </Card>
+                </div>
+
+                {/* Main Content Grid */}
+                <div className="grid grid-cols-3 gap-6 mb-8">
+                    {/* Tickets Owned by People */}
+                    <Card className="col-span-2">
+                        <CardHeader>
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <CardTitle className="text-headline-md">Tickets Owned by People</CardTitle>
+                                    <CardDescription>Current sprint assignments</CardDescription>
+                                </div>
+                                <Button variant="link" className="text-primary text-body-sm">
+                                    View All Teams
+                                </Button>
+                            </div>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="grid grid-cols-2 gap-4">
+                                {teamMembers.map((member) => (
+                                    <Card key={member.id} className="border-l-4 border-l-primary">
+                                        <CardContent className="p-4 flex items-center gap-4">
+                                            <Avatar className="h-12 w-12 bg-primary flex-shrink-0">
+                                                <AvatarFallback className="bg-primary text-white">
+                                                    {member.name.charAt(0)}
+                                                </AvatarFallback>
+                                            </Avatar>
+                                            <div className="flex-1">
+                                                <p className="text-label-md font-semibold text-on-surface">
+                                                    {member.name}
+                                                </p>
+                                                <p className="text-body-sm text-on-surface-variant">{member.role}</p>
+                                                <p className="text-headline-md font-bold text-primary mt-2">
+                                                    {member.tasks}
+                                                </p>
+                                            </div>
+                                        </CardContent>
+                                    </Card>
+                                ))}
                             </div>
                         </CardContent>
                     </Card>
 
-                    {/* Completed Tasks */}
+                    {/* Task Status Pie Chart */}
                     <Card>
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-headline-md">Completed</CardTitle>
+                        <CardHeader>
+                            <CardTitle className="text-headline-md">Status</CardTitle>
+                            <CardDescription>Distribution</CardDescription>
                         </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold text-success">{sprintData.completedTasks}</div>
-                            <p className="text-body-sm text-on-surface-variant">of {sprintData.totalTasks} tasks</p>
-                        </CardContent>
-                    </Card>
-
-                    {/* Sprint Velocity */}
-                    <Card>
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-headline-md">Velocity</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold text-primary">{sprintData.velocity}</div>
-                            <p className="text-body-sm text-on-surface-variant">story points</p>
-                        </CardContent>
-                    </Card>
-
-                    {/* Days Remaining */}
-                    <Card>
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-headline-md">Days Left</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold text-tertiary">8</div>
-                            <p className="text-body-sm text-on-surface-variant">until sprint end</p>
+                        <CardContent className="h-64 flex items-center justify-center">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <PieChart>
+                                    <Pie
+                                        data={taskDistribution}
+                                        cx="50%"
+                                        cy="50%"
+                                        innerRadius={50}
+                                        outerRadius={80}
+                                        dataKey="value"
+                                    >
+                                        {taskDistribution.map((entry, index) => (
+                                            <Cell key={`cell-${index}`} fill={entry.color} />
+                                        ))}
+                                    </Pie>
+                                </PieChart>
+                            </ResponsiveContainer>
                         </CardContent>
                     </Card>
                 </div>
 
                 {/* Charts Row */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-                    {/* Tasks Completed Over Time */}
-                    <Card className="lg:col-span-2">
+                <div className="grid grid-cols-3 gap-6">
+                    {/* Expected Productivity */}
+                    <Card className="col-span-2">
                         <CardHeader>
-                            <CardTitle className="text-headline-md">Tasks Completed</CardTitle>
-                            <CardDescription>Daily progress this week</CardDescription>
+                            <CardTitle className="text-headline-md">Expected Productivity</CardTitle>
+                            <CardDescription>Sprint burndown over time (based on historical velocity)</CardDescription>
                         </CardHeader>
-                        <CardContent className="h-80">
+                        <CardContent className="h-64">
                             <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={taskData}>
+                                <BarChart data={productivityData}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
                                     <XAxis dataKey="name" stroke="var(--color-on-surface-variant)" />
                                     <YAxis stroke="var(--color-on-surface-variant)" />
@@ -138,79 +203,30 @@ const SprintDashboard = () => {
                         </CardContent>
                     </Card>
 
-                    {/* Task Status Distribution */}
+                    {/* Recent Activity */}
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-headline-md">Status</CardTitle>
-                            <CardDescription>Task distribution</CardDescription>
+                            <CardTitle className="text-headline-md">Recent Activity</CardTitle>
                         </CardHeader>
-                        <CardContent className="h-80 flex items-center justify-center">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <PieChart>
-                                    <Pie
-                                        data={taskStatusData}
-                                        cx="50%"
-                                        cy="50%"
-                                        innerRadius={60}
-                                        outerRadius={100}
-                                        dataKey="value"
-                                    >
-                                        {taskStatusData.map((entry, index) => (
-                                            <Cell key={`cell-${index}`} fill={entry.color} />
-                                        ))}
-                                    </Pie>
-                                </PieChart>
-                            </ResponsiveContainer>
+                        <CardContent className="space-y-4">
+                            {recentActivity.map((activity) => (
+                                <div key={activity.id} className="flex gap-3 pb-3 border-b border-border last:border-0">
+                                    <Avatar className="h-8 w-8 bg-primary flex-shrink-0">
+                                        <AvatarFallback className="bg-primary text-white text-xs">
+                                            {activity.user.charAt(0)}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                    <div className="flex-1 min-w-0">
+                                        <p className="text-body-sm text-on-surface">
+                                            <span className="font-semibold">{activity.user}</span> {activity.action}
+                                        </p>
+                                        <p className="text-body-sm text-on-surface-variant">{activity.time}</p>
+                                    </div>
+                                </div>
+                            ))}
                         </CardContent>
                     </Card>
                 </div>
-
-                {/* Team Members */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-headline-md">Team Progress</CardTitle>
-                        <CardDescription>Individual task assignments and completion status</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="overflow-x-auto">
-                            <table className="w-full">
-                                <thead>
-                                    <tr className="border-b border-border">
-                                        <th className="text-left py-3 px-4 text-label-md text-on-surface-variant font-semibold">
-                                            Name
-                                        </th>
-                                        <th className="text-left py-3 px-4 text-label-md text-on-surface-variant font-semibold">
-                                            Role
-                                        </th>
-                                        <th className="text-left py-3 px-4 text-label-md text-on-surface-variant font-semibold">
-                                            Tasks
-                                        </th>
-                                        <th className="text-left py-3 px-4 text-label-md text-on-surface-variant font-semibold">
-                                            Status
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {teamMembers.map((member) => (
-                                        <tr
-                                            key={member.id}
-                                            className="border-b border-border hover:bg-surface-container transition-colors"
-                                        >
-                                            <td className="py-3 px-4 text-body-md text-on-surface">{member.name}</td>
-                                            <td className="py-3 px-4 text-body-md text-on-surface-variant">
-                                                {member.role}
-                                            </td>
-                                            <td className="py-3 px-4 text-body-md text-on-surface">{member.tasks}</td>
-                                            <td className="py-3 px-4">
-                                                <Badge variant="success">{member.status}</Badge>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </CardContent>
-                </Card>
             </div>
         </div>
     );
