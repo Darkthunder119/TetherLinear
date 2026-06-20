@@ -30,8 +30,14 @@ const Login: FC = () => (
                     >
                         Pricing
                     </a>
-                    <a className="text-on-surface-variant hover:text-primary font-label-md transition-colors" href="#">
+                    <a
+                        className="text-on-surface-variant hover:text-primary font-label-md transition-colors relative"
+                        href="#"
+                    >
                         Enterprise
+                        <span className="absolute -top-2 left-full ml-1 text-xs text-primary whitespace-nowrap">
+                            coming soon
+                        </span>
                     </a>
                 </nav>
 
