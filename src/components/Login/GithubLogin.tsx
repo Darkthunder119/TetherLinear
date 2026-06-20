@@ -14,7 +14,11 @@ import { useUser } from '@/lib/helpers/useUser';
 import GitHubIcon from '../Decoration/GitHubIcon';
 import { Button } from '../ui/button';
 
-const GithubLogin: FC = () => {
+interface GithubLoginProps {
+    simple?: boolean;
+}
+
+const GithubLogin: FC<GithubLoginProps> = ({ simple = false }) => {
     const { signIn, signOut } = useAuth();
     const { setUser } = useUser();
     const navigate = useNavigate();
@@ -22,6 +26,35 @@ const GithubLogin: FC = () => {
     const client = useClient();
     const [, createUser] = useMutation(CreateUserDocument);
     const onCreateUser = handleCreateUser({ toast, navigate, setUser, signOut });
+
+    const handleClick = async () => {
+        const user = await signIn(auth, 'GITHUB');
+
+        if (user?.uid && user?.email) {
+            await onCreateUser(client, createUser, user.uid, user.email, user.displayName);
+        } else {
+            toast({
+                toastType: 'error',
+                title: 'Authentication Failed',
+                description: 'User authentication failed.',
+            });
+            await signOut();
+            navigate('/');
+        }
+    };
+
+    if (simple) {
+        return (
+            <button
+                type="button"
+                onClick={handleClick}
+                className="w-full border border-outline-variant text-on-surface font-label-md py-3 rounded-lg hover:bg-surface-container-low transition-all flex items-center justify-center gap-3 cursor-pointer"
+            >
+                <GitHubIcon className="w-5 h-5" />
+                Continue with GitHub
+            </button>
+        );
+    }
 
     return (
         <div>
@@ -31,26 +64,11 @@ const GithubLogin: FC = () => {
                     <CardDescription>Use your GitHub Account to Login</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Button
-                        variant="outline"
-                        className="cursor-pointer"
-                        onClick={async () => {
-                            const user = await signIn(auth, 'GITHUB');
-
-                            if (user?.uid && user?.email) {
-                                await onCreateUser(client, createUser, user.uid, user.email, user.displayName);
-                            } else {
-                                toast({
-                                    toastType: 'error',
-                                    title: 'Authentication Failed',
-                                    description: 'User authentication failed.',
-                                });
-                                await signOut();
-                                navigate('/');
-                            }
-                        }}
-                    >
-                        <GitHubIcon /> Sign in with GitHub
+                    <Button variant="outline" className="cursor-pointer" onClick={handleClick}>
+                        <div className="flex items-center gap-2 cursor-pointer">
+                            <GitHubIcon />
+                            <span>Sign in with GitHub</span>
+                        </div>
                     </Button>
                 </CardContent>
             </Card>

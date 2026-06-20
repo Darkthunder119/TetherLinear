@@ -1,5 +1,6 @@
 import { FC } from 'react';
 
+import GithubLogin from '@/components/Login/GithubLogin';
 import GoogleLogin from '@/components/Login/GoogleLogin';
 import { Button } from '@/components/ui/button';
 
@@ -85,6 +86,8 @@ const Login: FC = () => (
                         <form className="space-y-6">
                             {/* Google Login */}
                             <GoogleLogin simple={true} />
+                            {/* GitHub Login */}
+                            <GithubLogin simple={true} />
                         </form>
                     </div>
                 </div>
