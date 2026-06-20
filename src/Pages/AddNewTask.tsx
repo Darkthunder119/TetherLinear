@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import Sidebar from '@/components/Sidebar/Sidebar';
 import { Button } from '@/components/ui/button';
 
 const AddNewTask = () => {
@@ -18,9 +19,10 @@ const AddNewTask = () => {
     };
 
     return (
-        <div className="flex-1 overflow-auto">
-            <main className="p-6 md:p-8 flex flex-col">
-                <div className="w-full mb-8">
+        <div>
+            <Sidebar activePage="new-ticket" />
+            <main className="ml-0 md:ml-64 pt-16 min-h-screen p-6 md:p-8 flex flex-col items-center">
+                <div className="w-full max-w-3xl mb-8">
                     <nav className="flex items-center gap-2 text-label-md text-on-surface-variant mb-2">
                         <span>Projects</span>
                         <span className="material-symbols-outlined text-sm">chevron_right</span>
@@ -31,7 +33,7 @@ const AddNewTask = () => {
                     <h2 className="font-headline-xl text-headline-xl text-on-surface">Create Ticket</h2>
                 </div>
 
-                <form className="w-full space-y-6" onSubmit={handleSubmit}>
+                <form className="w-full max-w-3xl space-y-6" onSubmit={handleSubmit}>
                     {/* Section 1: Core Details */}
                     <div className="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl shadow-sm space-y-6">
                         {/* Title Field */}
@@ -241,22 +243,30 @@ const AddNewTask = () => {
                         <label className="block font-label-md text-label-md text-on-surface-variant mb-4">
                             Attachments
                         </label>
-                        <div className="border-2 border-dashed border-outline-variant rounded-lg p-12 text-center hover:border-primary transition-colors cursor-pointer">
-                            <span className="material-symbols-outlined text-5xl text-outline mb-4 block">
-                                cloud_upload
-                            </span>
-                            <p className="text-body-md text-on-surface mb-1">Click to upload or drag and drop</p>
-                            <p className="text-body-sm text-on-surface-variant">PNG, JPG or PDF (max 10MB)</p>
+                        <div className="border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer group">
+                            <div className="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <span className="material-symbols-outlined text-secondary text-2xl">upload_file</span>
+                            </div>
+                            <p className="text-body-md font-semibold text-on-surface">
+                                Click to upload or drag and drop
+                            </p>
+                            <p className="text-label-md text-on-surface-variant mt-1">PNG, JPG or PDF (max 10MB)</p>
                         </div>
                     </div>
 
                     {/* Actions */}
-                    <div className="flex gap-3">
-                        <Button type="submit" className="bg-primary text-on-primary">
-                            Create Ticket
-                        </Button>
+                    <div className="flex items-center justify-end gap-4 py-6">
                         <Button type="button" variant="outline">
                             Cancel
+                        </Button>
+                        <Button
+                            type="submit"
+                            className="bg-primary text-on-primary hover:bg-opacity-95 shadow-lg shadow-primary/20 flex items-center gap-2"
+                        >
+                            <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>
+                                add
+                            </span>
+                            Create Ticket
                         </Button>
                     </div>
                 </form>
