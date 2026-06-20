@@ -16,7 +16,7 @@ const Login: FC = () => (
                             dataset
                         </span>
                     </div>
-                    <span className="font-headline-md text-headline-md text-primary tracking-tight">Tether</span>
+                    <span className="font-headline-md text-headline-md text-primary tracking-tight">tether</span>
                 </div>
 
                 {/* Desktop Nav */}
