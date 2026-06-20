@@ -65,6 +65,7 @@ export default [
                     map: [
                         ['@/components', './src/components'],
                         ['@/lib', './src/lib'],
+                        ['@/Pages', './src/Pages'],
                         ['@/styles', './src/styles'],
                         ['@/hooks', './src/hooks'],
                         ['@/utils', './src/utils'],

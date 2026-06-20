@@ -5,11 +5,14 @@ import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/lib/context/AuthContext';
 import { UserProvider } from '@/lib/context/UserContext';
 import { client } from '@/lib/urqlClient';
+import AddNewTask from '@/Pages/AddNewTask';
 import Dashboard from '@/Pages/Dashboard';
 import Error from '@/Pages/Error';
 import HomePage from '@/Pages/HomePage';
+import KanbanBoard from '@/Pages/KanbanBoard';
 import LoggedOut from '@/Pages/LoggedOut';
 import Settings from '@/Pages/Settings';
+import SprintDashboard from '@/Pages/SprintDashboard';
 
 // Router configuration
 const router = createBrowserRouter([
@@ -21,7 +24,15 @@ const router = createBrowserRouter([
             {
                 index: true,
                 path: 'dashboard',
-                element: <Dashboard />,
+                element: <SprintDashboard />,
+            },
+            {
+                path: 'kanban',
+                element: <KanbanBoard />,
+            },
+            {
+                path: 'add-task',
+                element: <AddNewTask />,
             },
             {
                 path: 'settings',

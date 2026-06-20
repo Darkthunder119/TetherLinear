@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tether - Profile Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .tether-glow:focus-within {
+            box-shadow: 0 0 0 2px rgba(0, 83, 219, 0.15);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#46566c",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-background": "#191b23",
+                        "on-surface": "#191b23",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#dae2fd",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-surface": "#2e3039",
+                        "on-tertiary-container": "#e9f0ff",
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-tint": "#0053db",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "inverse-primary": "#b4c5ff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "secondary": "#565e74",
+                        "on-primary-fixed": "#00174b",
+                        "outline": "#737686",
+                        "surface-container-highest": "#e1e2ed",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-dim": "#d9d9e5",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "error": "#ba1a1a",
+                        "surface": "#faf8ff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e1e2ed",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "primary-container": "#2563eb",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#5e6e85",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#eeefff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#e7e7f3",
+                        "surface-container-low": "#f3f3fe",
+                        "surface-container": "#ededf9",
+                        "primary": "#004ac6",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-surface-variant": "#434655"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"],
+                        "mono-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["18px", {"lineHeight": "26px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar Shell -->
+<header class="flex justify-between items-center h-16 px-spacing-margin-desktop ml-64 bg-surface sticky top-0 z-40 border-b border-outline-variant transition-all duration-200">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Tether</h1>
+<div class="hidden md:flex items-center bg-surface-container border border-outline-variant rounded-lg px-3 py-1.5 w-64 tether-glow">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full outline-none" placeholder="Search tickets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all duration-200">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate software engineer in a brightly lit, modern office environment. The subject is smiling warmly, wearing a professional charcoal sweater. The background features soft bokeh with hints of a clean, minimalist workstation and lush indoor plants, reinforcing the Tether brand's calm and reliable aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzt-Kij0aW_BhBYMBDs1pfvKOF46N6w_tCeb8scE9nrpEPQUQv7Vb0v3HBAtRPgQ-x-uizZSfWUopZylLzvLdGbu4wcrqnd9MWbKguMf-YaTzm4AufjGlYUR_Ib_GQxMtnM9CqDeretrjMO5311MRAbmFjNev7epmAs4Wwg1wGJJJ7NFlC76ekMn3LAny6quGtZX0Rh6xlTW5OflpvD4uWBgzdSo0HLklkkTkfT3irc-UfBuM-wrr9Cgp9vHYs2ddiActCvDPAUiMD"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<nav class="flex flex-col h-screen py-spacing-margin-desktop px-4 bg-surface border-r border-outline-variant shadow-sm h-full w-64 fixed left-0 top-0 z-50">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dataset</span>
+</div>
+<div>
+<p class="text-headline-md font-headline-md font-bold text-primary">Tether</p>
+<p class="text-[10px] uppercase tracking-widest text-outline">Ticket Management</p>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary transition-colors duration-200 hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Sprint Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary transition-colors duration-200 hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">view_kanban</span>
+<span class="font-body-md">Kanban Board</span>
+</a>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary bg-secondary-container/50 border-r-2 border-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="ml-64 p-spacing-margin-desktop min-h-screen">
+<div class="max-w-[1000px] mx-auto space-y-gutter">
+<!-- Profile Header -->
+<section class="relative h-64 rounded-xl overflow-hidden mb-12">
+<div class="absolute inset-0 bg-primary-container">
+
+</div>
+<div class="absolute inset-0 flex items-end p-8 bg-gradient-to-t from-black/50 to-transparent">
+<div class="flex items-center gap-6">
+<div class="relative">
+<div class="w-32 h-32 rounded-full border-4 border-white overflow-hidden shadow-lg bg-surface">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a lead product designer with short hair and glasses, looking directly at the camera with a confident yet approachable expression. The lighting is soft and directional, typical of a professional studio setup, with a clean neutral background that perfectly complements the light-mode UI colors of Tether." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASOEeIsoX4OQMwoJoMfHiNzCg1EfWSqQmZiJmSPVu15XWDBk_CVGdnkVJXl0oXqpUCmlvZKiDGc6ZYNdGA_8LvvLvIRICm4pzYMPIIRdooBTHs18VJkCt4kEpdWKyNwT9dSICrbSzNe-NYnhxm8nGk59TxDQ7RhRER80Vu4oYeAx8TA7ZiqPde5DJbVk93oYlKC7I3CuHp48DdxSDTMGQYQqIakzzf0zGm3O3ANzhbu7vZoxxQAxnf_2OSUJEsxBb70MYQvD88yMDJ"/>
+</div>
+<button class="absolute bottom-1 right-1 bg-primary text-on-primary p-2 rounded-full shadow-lg hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="text-white">
+<h2 class="font-headline-xl text-headline-xl">Alex Sterling</h2>
+<p class="font-body-lg text-body-lg opacity-90">Senior Product Designer • Design Ops</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Grid Layout for Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Column: Personal & Security -->
+<div class="lg:col-span-2 space-y-gutter">
+<!-- Personal Info -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Personal Information</h3>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[16px]">save</span> Save Changes
+                            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-label-md text-outline">Full Name</label>
+<input class="w-full px-4 py-2 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md transition-all" type="text" value="Alex Sterling"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-md text-outline">Job Title</label>
+<input class="w-full px-4 py-2 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md transition-all" type="text" value="Senior Product Designer"/>
+</div>
+<div class="space-y-1.5 md:col-span-2">
+<label class="text-label-md text-outline">Email Address</label>
+<input class="w-full px-4 py-2 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md transition-all" type="email" value="alex.sterling@tether.ai"/>
+</div>
+</div>
+</div>
+<!-- Work Summary (Bento Style) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm overflow-hidden">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Work Summary</h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="p-4 bg-primary-fixed/30 rounded-xl flex flex-col justify-between h-32 border border-primary/10">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<div>
+<p class="text-headline-lg font-headline-lg text-on-primary-fixed-variant">14</p>
+<p class="text-label-md text-on-primary-fixed-variant opacity-80 uppercase tracking-tighter">Active Tickets</p>
+</div>
+</div>
+<div class="p-4 bg-secondary-fixed/30 rounded-xl flex flex-col justify-between h-32 border border-secondary/10">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div>
+<p class="text-headline-lg font-headline-lg text-on-secondary-fixed-variant">28.5</p>
+<p class="text-label-md text-on-secondary-fixed-variant opacity-80 uppercase tracking-tighter">Avg Velocity</p>
+</div>
+</div>
+<div class="p-4 bg-tertiary-fixed/30 rounded-xl flex flex-col justify-between h-32 border border-tertiary/10">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="text-headline-lg font-headline-lg text-on-tertiary-fixed-variant">142</p>
+<p class="text-label-md text-on-tertiary-fixed-variant opacity-80 uppercase tracking-tighter">Resolved</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-highest/50 rounded-xl flex flex-col justify-between h-32 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<div>
+<p class="text-headline-lg font-headline-lg text-on-surface">98%</p>
+<p class="text-label-md text-on-surface-variant opacity-80 uppercase tracking-tighter">On-Time Rate</p>
+</div>
+</div>
+</div>
+<!-- Mini Progress Bars -->
+<div class="mt-8 space-y-4">
+<div class="space-y-2">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface">Sprint Goal Progress</span>
+<span class="font-bold text-primary">75%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%] transition-all duration-1000 ease-out" style="width: 75%;"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface">Code Review Turnaround</span>
+<span class="font-bold text-secondary">Excellent</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[92%] transition-all duration-1000 ease-out" style="width: 92%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Settings & Security -->
+<div class="space-y-gutter">
+<!-- Notification Preferences -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Notifications</h3>
+<div class="space-y-4">
+<label class="flex items-center justify-between cursor-pointer group">
+<div class="flex flex-col">
+<span class="text-body-md font-semibold text-on-surface">Email Digests</span>
+<span class="text-body-sm text-outline">Weekly summary of activities</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<div class="flex flex-col">
+<span class="text-body-md font-semibold text-on-surface">Direct Mentions</span>
+<span class="text-body-sm text-outline">Real-time push notifications</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<div class="flex flex-col">
+<span class="text-body-md font-semibold text-on-surface">Ticket Updates</span>
+<span class="text-body-sm text-outline">Changes to followed tickets</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</label>
+</div>
+</div>
+<!-- Account Security -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Account Security</h3>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-label-md text-outline">Current Password</label>
+<input class="w-full px-4 py-2 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md transition-all" placeholder="••••••••" type="password"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-md text-outline">New Password</label>
+<input class="w-full px-4 py-2 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md transition-all" placeholder="Enter new password" type="password"/>
+</div>
+<button class="w-full mt-2 py-2.5 bg-primary text-on-primary font-label-md rounded-lg hover:bg-primary/90 transition-colors shadow-sm">
+                                Change Password
+                            </button>
+<div class="pt-4 mt-4 border-t border-outline-variant">
+<p class="text-label-md text-outline mb-3">Login Activity</p>
+<div class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-outline text-[18px]">laptop_mac</span>
+<div>
+<p class="font-semibold">MacBook Pro - San Francisco</p>
+<p class="text-[11px] text-outline">Last active: 2 mins ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="bg-error-container/20 border border-error/20 rounded-xl p-6">
+<h3 class="font-headline-md text-headline-md text-error mb-2">Danger Zone</h3>
+<p class="text-body-sm text-on-error-container/70 mb-4">Deleting your account will erase all your history and tickets irrevocably.</p>
+<button class="w-full py-2.5 border border-error text-error font-label-md rounded-lg hover:bg-error hover:text-on-error transition-all">
+                            Delete Account
+                        </button>
+</div>
+</div>
+</div>
+<!-- Recent Activity Ticker (Micro-interaction) -->
+<div class="mt-8 py-4 border-t border-outline-variant/30 flex items-center justify-center gap-6 overflow-hidden">
+<p class="text-label-md text-outline shrink-0">Recent Changes:</p>
+<div class="flex gap-8 animate-pulse">
+<span class="text-body-sm text-on-surface-variant flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Password updated 3d ago</span>
+<span class="text-body-sm text-on-surface-variant flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Avatar changed 1w ago</span>
+<span class="text-body-sm text-on-surface-variant flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Notification policy synced</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Contextual Suppression Logic: Hidden on Settings) -->
+<!-- The FAB is suppressed on Settings screens per requirements -->
+<script>
+        // Micro-interaction for smooth progress bar animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.bg-surface-container div');
+            bars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 300);
+            });
+        });
+
+        // Simple Toggle Behavior
+        document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const label = e.target.closest('label').querySelector('.text-on-surface');
+                if(e.target.checked) {
+                    console.log(`${label.innerText} enabled`);
+                } else {
+                    console.log(`${label.innerText} disabled`);
+                }
+            });
+        });
+    </script>
+</body></html>

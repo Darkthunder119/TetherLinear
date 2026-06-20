@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tether Sprint Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#46566c",
+                      "outline-variant": "#c3c6d7",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-background": "#191b23",
+                      "on-surface": "#191b23",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#dae2fd",
+                      "on-secondary-container": "#5c647a",
+                      "inverse-surface": "#2e3039",
+                      "on-tertiary-container": "#e9f0ff",
+                      "background": "#faf8ff",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#d3e4fe",
+                      "surface-tint": "#0053db",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "inverse-primary": "#b4c5ff",
+                      "inverse-on-surface": "#f0f0fb",
+                      "secondary": "#565e74",
+                      "on-primary-fixed": "#00174b",
+                      "outline": "#737686",
+                      "surface-container-highest": "#e1e2ed",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "surface-dim": "#d9d9e5",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "error": "#ba1a1a",
+                      "surface": "#faf8ff",
+                      "surface-bright": "#faf8ff",
+                      "primary-fixed": "#dbe1ff",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e1e2ed",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#dae2fd",
+                      "primary-container": "#2563eb",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#5e6e85",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-primary-container": "#eeefff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-container-high": "#e7e7f3",
+                      "surface-container-low": "#f3f3fe",
+                      "surface-container": "#ededf9",
+                      "primary": "#004ac6",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "on-surface-variant": "#434655"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "container-max": "1440px",
+                      "unit": "4px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "label-md": ["Inter"],
+                      "mono-sm": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["18px", {"lineHeight": "26px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; color: #191B23; }
+        .glass-card { background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .status-pill { padding: 4px 12px; border-radius: 9999px; font-weight: 600; font-size: 12px; }
+        .chart-container { position: relative; width: 100%; }
+        .hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 z-40 bg-surface border-b border-outline-variant transition-all duration-200 flex justify-between items-center h-16 px-spacing-margin-desktop ml-64 left-0">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Sprint Dashboard</h1>
+<div class="hidden md:flex items-center bg-surface-container rounded-lg px-3 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64" placeholder="Search tickets, people, or tags..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all duration-200">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a software engineer in a modern office setting, soft natural lighting, shallow depth of field, corporate but approachable vibe with a clean, high-key background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFvpEVPiYqxCp2wlKZKaJJaxDF3bfMO_v9agtI3vLkkipxdlEuBQIdlehHzdIfR_WBwADVwGS0jXcOM8deUeE39uCjeY5xhWqy98AnOudjKs2b5qNvIs3vT0IDaArHzFDvtOGFnooFz91ndiiC8S8g4MfPHHyJEtu0AqTFgnlSmwCzSx-mRfCuELpobz6uNLcqC7J87MZLbTZoo7K6s7tcGxiDJtju5ubG03cOVigGtS3G0KzdoKV1LkTZpNAMxA0mmCzEJlrSH7Dj"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Bar -->
+<nav class="flex flex-col h-screen py-spacing-margin-desktop px-4 bg-surface border-r border-outline-variant shadow-sm h-full w-64 fixed left-0 top-0 z-50">
+<div class="px-4 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">token</span>
+</div>
+<div>
+<h2 class="text-headline-md font-headline-md font-bold text-primary">Tether</h2>
+<p class="text-[10px] text-outline uppercase tracking-wider font-bold">Ticket Management</p>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-body-md text-body-md text-primary bg-secondary-container/50 border-r-2 border-primary duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Sprint Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">view_kanban</span>
+<span>Kanban Board</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Team Members</span>
+</a>
+</div>
+<button class="mt-4 mb-8 mx-2 bg-primary text-on-primary font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Ticket
+        </button>
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-spacing-margin-desktop max-w-container-max mx-auto space-y-gutter">
+<!-- High-Level Stats Bar -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="glass-card p-5 rounded-xl border-l-4 border-primary">
+<p class="text-label-md text-outline mb-1 uppercase">Current Sprint</p>
+<h3 class="text-headline-md font-bold">Sprint 24: Phoenix</h3>
+</div>
+<div class="glass-card p-5 rounded-xl border-l-4 border-secondary">
+<p class="text-label-md text-outline mb-1 uppercase">Days Remaining</p>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-bold">4</span>
+<span class="text-body-sm text-outline">of 14 days</span>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl border-l-4 border-primary">
+<p class="text-label-md text-outline mb-1 uppercase">Total Velocity</p>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-bold">142</span>
+<span class="text-body-sm text-outline">points committed</span>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl border-l-4 border-tertiary">
+<p class="text-label-md text-outline mb-1 uppercase">Tickets Completed</p>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-bold">68%</span>
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 68%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Tickets Owned by People (Left Column) -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-md text-primary">Tickets Owned by People</h3>
+<button class="text-body-sm text-primary font-semibold hover:underline">View All Team</button>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Person 1 -->
+<div class="flex items-center gap-4 p-4 rounded-lg border border-outline-variant hover-lift">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Close-up portrait of a female developer with glasses, focused expression, cool studio lighting with hints of blue and white, clean corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAivxI8laYIc52CcymZGYaRwO0KTCgAkfYH9zelDL7__DDpcxkJFBPGdu-toOwK9AzsS29Vh0NEFqjdCLBhWuzALouYY0HDOC5jDCtkVhzme7qOyvBU7-FxTzBcEF87I_gx-YEExwwaQ-ArWFNsREofYdJJAfLrg-N5_P2yNNPdETla-jeZ9DcED71hfCoc6uHl95OQx_Tvue2gFrnvl4vGLAQCvYoA2NFbmSXYxelndULETNTPe2-W1rM7GEdm04qHwdJlOPtZF6-y"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-on-surface">Elena Rodriguez</h4>
+<p class="text-body-sm text-outline">Senior Frontend</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-bold text-primary">8</span>
+<p class="text-[10px] text-outline uppercase font-bold">Tickets</p>
+</div>
+</div>
+<!-- Person 2 -->
+<div class="flex items-center gap-4 p-4 rounded-lg border border-outline-variant hover-lift">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of a young male designer in a creative office space, warm natural light, soft background of architectural sketches, professional yet artistic look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-pwC43alhWuAjgcMQmKXYbAaqgoU0q0S-Wc-k89oFKOFK4NbRP5nqOlm405P5W9-ZOJjGTQ2v2twIVYG0HG3ovhvQXopOQK77jl2z5i3uE-YmmNQkcK9GiePS7gJ-uA1r0abFkg4msNheMWont4Cfd93zhoFB8-T_afHQk5WENiuL1m-9mwQwlp1wZi_UBcbb5dmQNzc9y6ZTgMjojABEMaNyFEi25YEBdm683A1mhRwEVLVF0WzmJExJd2vv1H1-UfaDTjC40TOO"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-yellow-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-on-surface">Marcus Chen</h4>
+<p class="text-body-sm text-outline">Product Designer</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-bold text-primary">5</span>
+<p class="text-[10px] text-outline uppercase font-bold">Tickets</p>
+</div>
+</div>
+<!-- Person 3 -->
+<div class="flex items-center gap-4 p-4 rounded-lg border border-outline-variant hover-lift">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Professional studio headshot of a mid-40s male manager, smiling warmly, neutral gray background, sharp focus, clean lighting for a corporate executive look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEcBjFkUUkJ9t3MiZ-56L91DGwkmjgDaJLTd0BU3ytChKPlfXtVTpU-oGOu0UMFWPIyBTt4iVEqlO24cLLumKxyb45oxrITDKOBUqiuIB9pHTOzKecvQJyC7WH0sPbKzMtvUB4YAIgMPMeflwm8ZnrBvr4VXXmL0i4bD5LPwr6v54iMO_Y3rkMLxVbo4t0Xdy057WDGLbxBVdbdcH7tGmy9QSALZmxAFnXkF7czt4MVogzxedWzgjUEaYBPCLdDtdsPna7HBQjIDwV"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-on-surface">Sarah Jenkins</h4>
+<p class="text-body-sm text-outline">Backend Lead</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-bold text-primary">12</span>
+<p class="text-[10px] text-outline uppercase font-bold">Tickets</p>
+</div>
+</div>
+<!-- Person 4 -->
+<div class="flex items-center gap-4 p-4 rounded-lg border border-outline-variant hover-lift">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Candid-style portrait of a female developer working with dual monitors, soft blue light from screens, cinematic atmosphere, high-tech modern office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-KcaOV2KTN1cSI---mHUkCfJxjqKLY4RHAJKLBE7lfeB7gu69SF_RAr0aG74ga0EyCwc7tHLo8-Mp1NvJynApcufn4ZROyJbcL2g27EP4G23Jh-4fYOf8z9KZe9q4lW7nmXog5GVs691WfKxIQZe1QIteyBvwjab6vf_VlGFRRQhC2q-hHaUb4g7ET_mvFDoFH0YXIK1zYTSVXl-qxYmX9hK7_5nyCDdqqpNCnQ8h5-aBwY3H0rwXIV6IPXBDXJjUwKiHpT3Y96w9"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-red-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-on-surface">Alex Rivera</h4>
+<p class="text-body-sm text-outline">QA Engineer</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-bold text-primary">14</span>
+<p class="text-[10px] text-outline uppercase font-bold text-error">Overloaded</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Expected Productivity / Burndown Chart Placeholder -->
+<div class="glass-card rounded-xl p-6">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="font-headline-md text-primary">Expected Productivity</h3>
+<p class="text-body-sm text-outline">Sprint burndown and projection based on historical velocity.</p>
+</div>
+<div class="flex gap-2">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] uppercase font-bold">Actual</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] uppercase font-bold">Ideal</span>
+</div>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-1 relative px-4">
+<!-- Background Grid Lines -->
+<div class="absolute inset-x-0 top-0 h-px bg-surface-container-highest"></div>
+<div class="absolute inset-x-0 top-1/4 h-px bg-surface-container-highest"></div>
+<div class="absolute inset-x-0 top-2/4 h-px bg-surface-container-highest"></div>
+<div class="absolute inset-x-0 top-3/4 h-px bg-surface-container-highest"></div>
+<!-- Ideal Path Line (Dashed) -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none">
+<line stroke="#C3C6D7" stroke-dasharray="4 4" stroke-width="2" x1="0" x2="100%" y1="0" y2="100%"></line>
+</svg>
+<!-- Bars for visualization -->
+<div class="w-1/12 bg-primary/20 h-[95%] rounded-t-sm relative group cursor-pointer transition-all hover:bg-primary/40">
+<div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-primary p-2 rounded text-[10px] hidden group-hover:block whitespace-nowrap">Day 1: 140 pts</div>
+</div>
+<div class="w-1/12 bg-primary/20 h-[88%] rounded-t-sm"></div>
+<div class="w-1/12 bg-primary/30 h-[80%] rounded-t-sm"></div>
+<div class="w-1/12 bg-primary/40 h-[72%] rounded-t-sm"></div>
+<div class="w-1/12 bg-primary/50 h-[65%] rounded-t-sm"></div>
+<div class="w-1/12 bg-primary/60 h-[58%] rounded-t-sm"></div>
+<div class="w-1/12 bg-primary/70 h-[48%] rounded-t-sm"></div>
+<div class="w-1/12 bg-primary h-[42%] rounded-t-sm"></div>
+<div class="w-1/12 bg-surface-container-highest h-[35%] rounded-t-sm opacity-50"></div>
+<div class="w-1/12 bg-surface-container-highest h-[28%] rounded-t-sm opacity-50"></div>
+<div class="w-1/12 bg-surface-container-highest h-[15%] rounded-t-sm opacity-50"></div>
+<div class="w-1/12 bg-surface-container-highest h-[0%] rounded-t-sm opacity-50"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] text-outline font-bold uppercase tracking-wider">
+<span>Day 1</span>
+<span>Day 7 (Midpoint)</span>
+<span>Day 14</span>
+</div>
+</div>
+</div>
+<!-- Right Column (Workload & Activity) -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Workload Distribution -->
+<div class="glass-card rounded-xl p-6">
+<h3 class="font-headline-md text-primary mb-6">Workload</h3>
+<div class="flex justify-center mb-6">
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#E2E8F0" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#004AC6" stroke-dasharray="45 100" stroke-dashoffset="0" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#565E74" stroke-dasharray="25 100" stroke-dashoffset="-45" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#BA1A1A" stroke-dasharray="30 100" stroke-dashoffset="-70" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-headline-lg font-bold">142</span>
+<span class="text-[10px] text-outline uppercase font-bold">Total Points</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-body-sm">Development</span>
+</div>
+<span class="font-semibold">45%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-body-sm">Design</span>
+</div>
+<span class="font-semibold">25%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="text-body-sm">Bug Fixes</span>
+</div>
+<span class="font-semibold">30%</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-headline-md text-primary">Recent Activity</h3>
+</div>
+<div class="p-6 space-y-6">
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">edit</span>
+</div>
+</div>
+<div>
+<p class="text-body-sm"><span class="font-bold">Elena Rodriguez</span> updated <span class="text-primary font-medium">TETHER-104</span> to <span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase">In Review</span></p>
+<p class="text-[11px] text-outline mt-1">24 minutes ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-sm">priority_high</span>
+</div>
+</div>
+<div>
+<p class="text-body-sm"><span class="font-bold">System</span> raised priority on <span class="text-primary font-medium">TETHER-89</span> due to deadline proximity.</p>
+<p class="text-[11px] text-outline mt-1">2 hours ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm">comment</span>
+</div>
+</div>
+<div>
+<p class="text-body-sm"><span class="font-bold">Marcus Chen</span> commented on <span class="text-primary font-medium">TETHER-112</span>: "Updated the figma link with the latest iterations."</p>
+<p class="text-[11px] text-outline mt-1">5 hours ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-sm">check_circle</span>
+</div>
+</div>
+<div>
+<p class="text-body-sm"><span class="font-bold">Sarah Jenkins</span> completed <span class="text-primary font-medium">TETHER-92</span></p>
+<p class="text-[11px] text-outline mt-1">Yesterday at 4:30 PM</p>
+</div>
+</div>
+</div>
+<button class="w-full py-4 text-body-sm text-outline font-semibold hover:bg-surface-container transition-colors border-t border-outline-variant">
+                            Load more activity
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Quick Actions (Contextual) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform active:scale-95 z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<script>
+        // Simple Micro-interaction for Stats Cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'var(--primary)';
+            });
+            card.addEventListener('mouseleave', () => {
+                if (!card.classList.contains('border-l-4')) {
+                    card.style.borderColor = '#E2E8F0';
+                }
+            });
+        });
+
+        // Simulating data updates for the burndown
+        setInterval(() => {
+            const lastBar = document.querySelectorAll('.bg-primary')[7];
+            if (lastBar) {
+                lastBar.style.opacity = (Math.sin(Date.now() / 1000) * 0.2 + 0.8).toString();
+            }
+        }, 100);
+    </script>
+</body></html>
