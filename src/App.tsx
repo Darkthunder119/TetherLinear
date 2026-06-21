@@ -10,6 +10,7 @@ import Error from '@/Pages/Error';
 import HomePage from '@/Pages/HomePage';
 import KanbanBoard from '@/Pages/KanbanBoard';
 import LoggedOut from '@/Pages/LoggedOut';
+import Onboarding from '@/Pages/Onboarding';
 import Settings from '@/Pages/Settings';
 import SprintDashboard from '@/Pages/SprintDashboard';
 
@@ -42,6 +43,11 @@ const router = createBrowserRouter([
     {
         path: '/logout',
         element: <LoggedOut />,
+        errorElement: <Error />,
+    },
+    {
+        path: '/onboarding',
+        element: <Onboarding />,
         errorElement: <Error />,
     },
 ]);

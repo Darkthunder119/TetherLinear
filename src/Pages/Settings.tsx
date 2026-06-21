@@ -103,7 +103,9 @@ const Settings: FC = () => {
     };
 
     const handleDeleteAccount = async () => {
-        if (!currentUser?.uid) { return; }
+        if (!currentUser?.uid) {
+            return;
+        }
 
         // Delete account logic would go here
         toast({
@@ -209,6 +211,72 @@ const Settings: FC = () => {
                             </CardContent>
                         </Card>
 
+                        {/* Subscription & Billing */}
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Subscription & Billing</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="space-y-6">
+                                    {/* Trial Status */}
+                                    <div className="bg-primary-fixed/10 border border-primary/20 rounded-lg p-4">
+                                        <div className="flex items-start justify-between mb-3">
+                                            <div>
+                                                <p className="text-body-md font-semibold text-on-surface">
+                                                    Active Trial - 7-Day Free Trial
+                                                </p>
+                                                <p className="text-label-md text-on-surface-variant mt-1">
+                                                    6 days remaining
+                                                </p>
+                                            </div>
+                                            <span className="text-headline-md font-bold text-primary">$0.00</span>
+                                        </div>
+                                    </div>
+
+                                    {/* Features */}
+                                    <div>
+                                        <p className="text-label-md text-on-surface-variant font-semibold mb-3">
+                                            Included Features
+                                        </p>
+                                        <ul className="space-y-2">
+                                            <li className="flex items-center gap-2 text-body-sm text-on-surface">
+                                                <span
+                                                    className="material-symbols-outlined text-primary"
+                                                    style={{ fontSize: '18px' }}
+                                                >
+                                                    check_circle
+                                                </span>
+                                                Unlimited active tickets
+                                            </li>
+                                            <li className="flex items-center gap-2 text-body-sm text-on-surface">
+                                                <span
+                                                    className="material-symbols-outlined text-primary"
+                                                    style={{ fontSize: '18px' }}
+                                                >
+                                                    check_circle
+                                                </span>
+                                                Advanced velocity analytics
+                                            </li>
+                                            <li className="flex items-center gap-2 text-body-sm text-on-surface">
+                                                <span
+                                                    className="material-symbols-outlined text-primary"
+                                                    style={{ fontSize: '18px' }}
+                                                >
+                                                    check_circle
+                                                </span>
+                                                Priority email support
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    {/* Upgrade Button */}
+                                    <Button className="w-full bg-primary text-on-primary hover:bg-opacity-90">
+                                        Upgrade with Stripe
+                                    </Button>
+                                </div>
+                            </CardContent>
+                        </Card>
+
                         {/* Work Summary */}
                         <Card>
                             <CardHeader>
@@ -307,48 +375,6 @@ const Settings: FC = () => {
                                         <button className="relative inline-flex h-6 w-11 items-center rounded-full bg-outline-variant transition-colors hover:bg-outline-variant/80 cursor-pointer">
                                             <span className="inline-block h-4 w-4 transform rounded-full bg-white transition-transform"></span>
                                         </button>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-
-                        {/* Account Security */}
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Account Security</CardTitle>
-                            </CardHeader>
-                            <CardContent className="space-y-4">
-                                <div>
-                                    <label className="block text-label-md text-on-surface-variant mb-2">
-                                        Current Password
-                                    </label>
-                                    <input
-                                        type="password"
-                                        className="w-full px-4 py-2 border border-outline-variant rounded-lg bg-surface-container-low focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
-                                        placeholder="••••••••"
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="block text-label-md text-on-surface-variant mb-2">
-                                        New Password
-                                    </label>
-                                    <input
-                                        type="password"
-                                        className="w-full px-4 py-2 border border-outline-variant rounded-lg bg-surface-container-low focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
-                                        placeholder="••••••••"
-                                    />
-                                </div>
-
-                                <Button className="w-full bg-primary text-on-primary hover:bg-opacity-90">
-                                    Change Password
-                                </Button>
-
-                                <div className="pt-4 border-t border-outline-variant">
-                                    <p className="text-label-md text-on-surface-variant mb-3">Login Activity</p>
-                                    <div className="space-y-2 text-label-md text-on-surface-variant">
-                                        <p>• You from Pro Francisco</p>
-                                        <p>• iOS app from San Francisco</p>
                                     </div>
                                 </div>
                             </CardContent>
