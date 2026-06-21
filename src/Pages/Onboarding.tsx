@@ -51,7 +51,7 @@ const Onboarding: FC = () => {
             <Sidebar />
             <TopBar title="Setup Your Workspace" />
             <main className="ml-0 md:ml-64 min-h-screen pt-24 px-6 md:px-8">
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-6xl mx-auto flex flex-col items-center">
                     {/* Title Section */}
                     <div className="mb-12">
                         <h1 className="font-headline-xl text-headline-xl text-on-surface mb-4">Setup Your Workspace</h1>
@@ -61,7 +61,7 @@ const Onboarding: FC = () => {
                     </div>
 
                     {/* Onboarding Form */}
-                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-8 w-[600px]">
                         {/* Organization Setup */}
                         <Card>
                             <CardHeader>
