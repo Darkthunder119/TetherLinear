@@ -64,7 +64,7 @@ export const handleCreateUser =
             logEvent(analytics, 'user_login', {
                 method: 'firebase',
             });
-            navigate('/dashboard');
+            navigate('/settings');
 
             return;
         }
@@ -106,6 +106,6 @@ export const handleCreateUser =
             logEvent(analytics, 'user_signup_created', {
                 method: 'firebase',
             });
-            navigate('/dashboard');
+            navigate('/settings');
         }
     };

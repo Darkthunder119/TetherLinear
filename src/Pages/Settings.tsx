@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -24,11 +24,10 @@ const updateUserSchema = z.object({
 type UpdateUserFormData = z.infer<typeof updateUserSchema>;
 
 const Settings: FC = () => {
-    const { currentUser, signOut } = useAuth();
+    const { currentUser } = useAuth();
     const { user, setUser } = useUser();
     const { toast } = useToast();
     const [, updateUser] = useMutation(UpdateUserDocument);
-    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
     const {
         register,
@@ -102,19 +101,6 @@ const Settings: FC = () => {
         }
     };
 
-    const handleDeleteAccount = async () => {
-        if (!currentUser?.uid) {
-            return;
-        }
-
-        // Delete account logic would go here
-        toast({
-            toastType: 'info',
-            title: 'Delete Account',
-            description: 'Account deletion is not yet implemented',
-        });
-    };
-
     return (
         <div>
             <Sidebar activePage="settings" />
@@ -134,7 +120,7 @@ const Settings: FC = () => {
                         </Avatar>
                         <div className="text-white">
                             <h1 className="text-headline-lg font-bold">{currentUser?.displayName || 'User'}</h1>
-                            <p className="text-body-md opacity-90">Senior Product Designer • Design Ops</p>
+                            <p className="text-body-md opacity-90">{user?.email || currentUser?.email}</p>
                         </div>
                     </div>
                 </div>
@@ -145,24 +131,21 @@ const Settings: FC = () => {
                     <div className="lg:col-span-2 space-y-8">
                         {/* Personal Information */}
                         <Card>
-                            <CardHeader className="flex flex-row items-center justify-between space-y-0">
+                            <CardHeader>
                                 <CardTitle>Personal Information</CardTitle>
-                                <Button variant="ghost" size="sm" className="text-primary">
-                                    Save Changes
-                                </Button>
                             </CardHeader>
                             <CardContent>
                                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div>
                                             <label className="block text-label-md text-on-surface-variant mb-2">
-                                                First Name
+                                                Full Name
                                             </label>
                                             <input
                                                 type="text"
                                                 {...register('fullname')}
                                                 className="w-full px-4 py-2 border border-outline-variant rounded-lg bg-surface-container-low focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
-                                                placeholder="Enter first name"
+                                                placeholder="Enter full name"
                                             />
                                             {errors.fullname && (
                                                 <span className="text-error text-label-md mt-1 block">
@@ -173,13 +156,19 @@ const Settings: FC = () => {
 
                                         <div>
                                             <label className="block text-label-md text-on-surface-variant mb-2">
-                                                Job Title
+                                                Username
                                             </label>
                                             <input
                                                 type="text"
+                                                {...register('username')}
                                                 className="w-full px-4 py-2 border border-outline-variant rounded-lg bg-surface-container-low focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
-                                                placeholder="Senior Product Designer"
+                                                placeholder="Enter username"
                                             />
+                                            {errors.username && (
+                                                <span className="text-error text-label-md mt-1 block">
+                                                    {errors.username.message}
+                                                </span>
+                                            )}
                                         </div>
                                     </div>
 
@@ -208,217 +197,6 @@ const Settings: FC = () => {
                                         {isSubmitting ? 'Saving...' : 'Save Changes'}
                                     </Button>
                                 </form>
-                            </CardContent>
-                        </Card>
-
-                        {/* Subscription & Billing */}
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Subscription & Billing</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <div className="space-y-6">
-                                    {/* Trial Status */}
-                                    <div className="bg-primary-fixed/10 border border-primary/20 rounded-lg p-4">
-                                        <div className="flex items-start justify-between mb-3">
-                                            <div>
-                                                <p className="text-body-md font-semibold text-on-surface">
-                                                    Active Trial - 7-Day Free Trial
-                                                </p>
-                                                <p className="text-label-md text-on-surface-variant mt-1">
-                                                    6 days remaining
-                                                </p>
-                                            </div>
-                                            <span className="text-headline-md font-bold text-primary">$0.00</span>
-                                        </div>
-                                    </div>
-
-                                    {/* Features */}
-                                    <div>
-                                        <p className="text-label-md text-on-surface-variant font-semibold mb-3">
-                                            Included Features
-                                        </p>
-                                        <ul className="space-y-2">
-                                            <li className="flex items-center gap-2 text-body-sm text-on-surface">
-                                                <span
-                                                    className="material-symbols-outlined text-primary"
-                                                    style={{ fontSize: '18px' }}
-                                                >
-                                                    check_circle
-                                                </span>
-                                                Unlimited active tickets
-                                            </li>
-                                            <li className="flex items-center gap-2 text-body-sm text-on-surface">
-                                                <span
-                                                    className="material-symbols-outlined text-primary"
-                                                    style={{ fontSize: '18px' }}
-                                                >
-                                                    check_circle
-                                                </span>
-                                                Advanced velocity analytics
-                                            </li>
-                                            <li className="flex items-center gap-2 text-body-sm text-on-surface">
-                                                <span
-                                                    className="material-symbols-outlined text-primary"
-                                                    style={{ fontSize: '18px' }}
-                                                >
-                                                    check_circle
-                                                </span>
-                                                Priority email support
-                                            </li>
-                                        </ul>
-                                    </div>
-
-                                    {/* Upgrade Button */}
-                                    <Button className="w-full bg-primary text-on-primary hover:bg-opacity-90">
-                                        Upgrade with Stripe
-                                    </Button>
-                                </div>
-                            </CardContent>
-                        </Card>
-
-                        {/* Work Summary */}
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Work Summary</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                    <div className="text-center">
-                                        <div className="text-headline-md font-bold text-primary">14</div>
-                                        <p className="text-label-md text-on-surface-variant">Active Tickets</p>
-                                    </div>
-                                    <div className="text-center">
-                                        <div className="text-headline-md font-bold text-primary">28.5</div>
-                                        <p className="text-label-md text-on-surface-variant">Avg. Hours/Week</p>
-                                    </div>
-                                    <div className="text-center">
-                                        <div className="text-headline-md font-bold text-primary">142</div>
-                                        <p className="text-label-md text-on-surface-variant">Total Points</p>
-                                    </div>
-                                    <div className="text-center">
-                                        <div className="text-headline-md font-bold text-primary">98%</div>
-                                        <p className="text-label-md text-on-surface-variant">On Time Rate</p>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-
-                        {/* Your Goal Progress */}
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Your Goal Progress</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <div className="space-y-4">
-                                    <div>
-                                        <div className="flex justify-between items-center mb-2">
-                                            <span className="text-body-md text-on-surface">Q4 Sprint Goals</span>
-                                            <span className="text-label-md font-semibold text-primary">75%</span>
-                                        </div>
-                                        <div className="w-full bg-surface-container rounded-full h-2">
-                                            <div className="bg-primary h-2 rounded-full" style={{ width: '75%' }}></div>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div className="flex justify-between items-center mb-2">
-                                            <span className="text-body-md text-on-surface">Annual Targets</span>
-                                            <span className="text-label-md font-semibold text-primary">45%</span>
-                                        </div>
-                                        <div className="w-full bg-surface-container rounded-full h-2">
-                                            <div className="bg-primary h-2 rounded-full" style={{ width: '45%' }}></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    </div>
-
-                    {/* Right Column */}
-                    <div className="space-y-8">
-                        {/* Notifications */}
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Notifications</CardTitle>
-                            </CardHeader>
-                            <CardContent className="space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <p className="text-body-md font-medium text-on-surface">Email Digests</p>
-                                        <p className="text-label-md text-on-surface-variant">Weekly summary emails</p>
-                                    </div>
-                                    <button className="relative inline-flex h-6 w-11 items-center rounded-full bg-secondary transition-colors hover:bg-secondary/80 cursor-pointer">
-                                        <span className="inline-block h-4 w-4 transform rounded-full bg-white transition-transform"></span>
-                                    </button>
-                                </div>
-
-                                <div className="border-t border-outline-variant pt-4">
-                                    <div className="flex items-center justify-between">
-                                        <div>
-                                            <p className="text-body-md font-medium text-on-surface">Ticket Updates</p>
-                                            <p className="text-label-md text-on-surface-variant">
-                                                Changes to assigned tickets
-                                            </p>
-                                        </div>
-                                        <button className="relative inline-flex h-6 w-11 items-center rounded-full bg-secondary transition-colors hover:bg-secondary/80 cursor-pointer">
-                                            <span className="inline-block h-4 w-4 transform rounded-full bg-white transition-transform"></span>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="border-t border-outline-variant pt-4">
-                                    <div className="flex items-center justify-between">
-                                        <div>
-                                            <p className="text-body-md font-medium text-on-surface">Team Updates</p>
-                                            <p className="text-label-md text-on-surface-variant">Changes in the team</p>
-                                        </div>
-                                        <button className="relative inline-flex h-6 w-11 items-center rounded-full bg-outline-variant transition-colors hover:bg-outline-variant/80 cursor-pointer">
-                                            <span className="inline-block h-4 w-4 transform rounded-full bg-white transition-transform"></span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-
-                        {/* Danger Zone */}
-                        <Card className="border-error/30 bg-error/5">
-                            <CardHeader>
-                                <CardTitle className="text-error">Danger Zone</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-body-sm text-on-surface-variant mb-4">
-                                    Permanently delete your account and all of your data.
-                                </p>
-                                {!showDeleteConfirm ? (
-                                    <Button
-                                        variant="outline"
-                                        className="w-full border-error text-error hover:bg-error/10 cursor-pointer"
-                                        onClick={() => setShowDeleteConfirm(true)}
-                                    >
-                                        Delete Account
-                                    </Button>
-                                ) : (
-                                    <div className="space-y-3">
-                                        <p className="text-body-sm font-semibold text-error">
-                                            Are you sure? This action cannot be undone.
-                                        </p>
-                                        <div className="flex gap-2">
-                                            <Button
-                                                variant="outline"
-                                                className="flex-1 cursor-pointer"
-                                                onClick={() => setShowDeleteConfirm(false)}
-                                            >
-                                                Cancel
-                                            </Button>
-                                            <Button
-                                                className="flex-1 bg-error text-white hover:bg-error/90 cursor-pointer"
-                                                onClick={handleDeleteAccount}
-                                            >
-                                                Delete
-                                            </Button>
-                                        </div>
-                                    </div>
-                                )}
                             </CardContent>
                         </Card>
                     </div>

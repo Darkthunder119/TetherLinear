@@ -1,18 +1,14 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { Provider } from 'urql';
 
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/lib/context/AuthContext';
 import { UserProvider } from '@/lib/context/UserContext';
 import { client } from '@/lib/urqlClient';
-import AddNewTask from '@/Pages/AddNewTask';
 import Error from '@/Pages/Error';
 import HomePage from '@/Pages/HomePage';
-import KanbanBoard from '@/Pages/KanbanBoard';
 import LoggedOut from '@/Pages/LoggedOut';
-import Onboarding from '@/Pages/Onboarding';
 import Settings from '@/Pages/Settings';
-import SprintDashboard from '@/Pages/SprintDashboard';
 
 // Router configuration
 const router = createBrowserRouter([
@@ -23,16 +19,7 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                path: 'dashboard',
-                element: <SprintDashboard />,
-            },
-            {
-                path: 'kanban',
-                element: <KanbanBoard />,
-            },
-            {
-                path: 'add-task',
-                element: <AddNewTask />,
+                element: <Navigate to="/settings" replace />,
             },
             {
                 path: 'settings',
@@ -43,11 +30,6 @@ const router = createBrowserRouter([
     {
         path: '/logout',
         element: <LoggedOut />,
-        errorElement: <Error />,
-    },
-    {
-        path: '/onboarding',
-        element: <Onboarding />,
         errorElement: <Error />,
     },
 ]);

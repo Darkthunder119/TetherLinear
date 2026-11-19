@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 
-type ActivePage = 'dashboard' | 'kanban' | 'new-ticket' | 'settings' | 'reports' | 'team-members';
+type ActivePage = 'settings';
 
 interface SidebarProps {
     activePage?: ActivePage;
@@ -9,12 +9,7 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ activePage }) => {
     const location = useLocation();
 
-    const navItems = [
-        { id: 'dashboard', label: 'Sprint Dashboard', icon: 'dashboard', path: '/dashboard' },
-        { id: 'kanban', label: 'Kanban Board', icon: 'view_kanban', path: '/kanban' },
-        { id: 'reports', label: 'Reports', icon: 'analytics', path: '#' },
-        { id: 'team-members', label: 'Team Members', icon: 'group', path: '#' },
-    ];
+    const navItems = [{ id: 'settings', label: 'Settings', icon: 'settings', path: '/settings' }];
 
     const isActive = (id: string) =>
         activePage === id || location.pathname === navItems.find((item) => item.id === id)?.path;
@@ -50,30 +45,6 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage }) => {
                         <span>{item.label}</span>
                     </Link>
                 ))}
-            </div>
-
-            {/* New Ticket Button */}
-            <Link
-                to="/add-task"
-                className="mt-4 mb-8 mx-2 bg-primary text-on-primary font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-opacity-90 transition-all w-full"
-            >
-                <span className="material-symbols-outlined text-sm">add</span>
-                New Ticket
-            </Link>
-
-            {/* Settings */}
-            <div className="pt-4 border-t border-outline-variant space-y-1">
-                <Link
-                    to="/settings"
-                    className={`flex items-center gap-3 px-4 py-3 rounded-lg text-body-md transition-colors ${
-                        isActive('settings')
-                            ? 'text-primary bg-secondary-container/50 border-r-2 border-primary'
-                            : 'text-secondary hover:bg-surface-container-high'
-                    }`}
-                >
-                    <span className="material-symbols-outlined">settings</span>
-                    <span>Settings</span>
-                </Link>
             </div>
         </nav>
     );
