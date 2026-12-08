@@ -4,6 +4,7 @@
     "private": true,
     "type": "module",
     "dependencies": {
+        "@hello-pangea/dnd": "^18.0.1",
         "@hookform/resolvers": "^5.4.0",
         "@nivo/bar": "^0.99.0",
         "@nivo/core": "^0.99.0",
