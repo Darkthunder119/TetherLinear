@@ -1,6 +1,7 @@
 import { FC } from 'react';
 
 import Footer from '@/components/Footer/Footer';
+import DevLogin from '@/components/Login/DevLogin';
 import GithubLogin from '@/components/Login/GithubLogin';
 import GoogleLogin from '@/components/Login/GoogleLogin';
 import Pricing from '@/components/Pricing/Pricing';
@@ -96,6 +97,8 @@ const Login: FC = () => (
                             <GoogleLogin simple={true} />
                             {/* GitHub Login */}
                             <GithubLogin simple={true} />
+                            {/* Local Dev Dummy Login */}
+                            {import.meta.env.DEV && <DevLogin />}
                         </form>
                     </div>
                 </div>

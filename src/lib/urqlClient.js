@@ -1,8 +1,18 @@
 import { cacheExchange, createClient, fetchExchange } from 'urql';
 
+import { isDevSessionActive } from './dev/devAuthStore';
+import { tryHandleDevGraphqlFetch } from './dev/devGraphqlMock';
 import auth from './firebase';
 
 const tokenFetch = async (url, options) => {
+    if (import.meta.env.DEV && isDevSessionActive()) {
+        const mockedResponse = tryHandleDevGraphqlFetch(options);
+
+        if (mockedResponse) {
+            return mockedResponse;
+        }
+    }
+
     const token = await auth.currentUser?.getIdToken();
 
     const headers = {
