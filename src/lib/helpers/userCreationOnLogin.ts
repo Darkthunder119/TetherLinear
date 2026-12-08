@@ -23,7 +23,6 @@ export const handleCreateUser =
         displayName: string | null,
     ) => {
         const analytics = getAnalytics();
-        // Check if user already exists
         const userCheckResult = await client
             .query(GetUserDocument, {
                 firebaseUser,
@@ -43,7 +42,6 @@ export const handleCreateUser =
         }
 
         if (userCheckResult.data?.user) {
-            // User exists, welcome them back
             const userData = userCheckResult.data.user;
 
             setUser({
@@ -69,7 +67,6 @@ export const handleCreateUser =
             return;
         }
 
-        // User doesn't exist, create them
         const result = await createUser({
             input: {
                 firebaseUser,
@@ -86,7 +83,6 @@ export const handleCreateUser =
             await signOut();
             navigate('/');
         } else if (result.data?.createUser) {
-            // Store the newly created user
             const userData = result.data.createUser;
 
             setUser({

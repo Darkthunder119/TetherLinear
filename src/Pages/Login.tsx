@@ -8,10 +8,8 @@ import { Button } from '@/components/ui/button';
 
 const Login: FC = () => (
     <div className="min-h-screen bg-surface text-on-surface">
-        {/* Fixed Header */}
         <header className="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
             <div className="max-w-[1440px] mx-auto flex justify-between items-center h-16 px-8">
-                {/* Logo */}
                 <div className="flex items-center gap-2">
                     <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                         <span className="material-symbols-outlined text-white" style={{ fontSize: '20px' }}>
@@ -21,7 +19,6 @@ const Login: FC = () => (
                     <span className="font-headline-md text-headline-md text-primary tracking-tight">tether</span>
                 </div>
 
-                {/* Desktop Nav */}
                 <nav className="hidden md:flex items-center gap-8">
                     <a className="text-on-surface-variant hover:text-primary font-label-md transition-colors" href="#">
                         Solutions
@@ -43,18 +40,14 @@ const Login: FC = () => (
                     </a>
                 </nav>
 
-                {/* CTA Button */}
                 <Button className="bg-primary text-on-primary hover:bg-opacity-90 rounded-full px-6 cursor-pointer">
                     Get Started
                 </Button>
             </div>
         </header>
 
-        {/* Main Content */}
         <main className="pt-32 pb-24 overflow-hidden relative">
-            {/* Hero Section */}
             <div className="max-w-[1440px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
-                {/* Left: Marketing Content */}
                 <div className="space-y-8">
                     <div className="space-y-4">
                         <span className="inline-flex items-center px-3 py-1 bg-primary-fixed text-on-primary-fixed font-label-md rounded-full">
@@ -69,7 +62,6 @@ const Login: FC = () => (
                         </p>
                     </div>
 
-                    {/* Stats */}
                     <div className="flex gap-12">
                         <div>
                             <div className="font-headline-md text-headline-md text-primary">99.9%</div>
@@ -82,7 +74,6 @@ const Login: FC = () => (
                     </div>
                 </div>
 
-                {/* Right: Login Form Card */}
                 <div className="relative">
                     <div className="absolute -inset-4 bg-primary-container/10 blur-3xl rounded-full"></div>
                     <div className="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl p-10 max-w-md mx-auto">
@@ -92,9 +83,7 @@ const Login: FC = () => (
                         </p>
 
                         <form className="space-y-6">
-                            {/* Google Login */}
                             <GoogleLogin simple={true} />
-                            {/* GitHub Login */}
                             <GithubLogin simple={true} />
                         </form>
                     </div>

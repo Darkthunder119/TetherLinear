@@ -11,7 +11,6 @@ import HomePage from '@/Pages/HomePage';
 import LoggedOut from '@/Pages/LoggedOut';
 import Settings from '@/Pages/Settings';
 
-// Router configuration
 const router = createBrowserRouter([
     {
         path: '/',

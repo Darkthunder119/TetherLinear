@@ -101,7 +101,6 @@ const Settings: FC = () => {
 
     return (
         <div>
-            {/* User Profile Header */}
             <div className="mb-12">
                 <div className="bg-gradient-to-r from-primary to-primary/80 rounded-lg p-8 flex items-center gap-6">
                     <Avatar className="h-24 w-24 bg-primary-fixed border-4 border-white">
@@ -120,18 +119,15 @@ const Settings: FC = () => {
                 </div>
             </div>
 
-            {/* Main Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl">
-                {/* Left Column */}
-                <div className="lg:col-span-2 space-y-8">
-                    {/* Personal Information */}
+            <div className="grid grid-cols-3 gap-8 max-w-6xl">
+                <div className="col-span-2 space-y-8">
                     <Card>
                         <CardHeader>
                             <CardTitle>Personal Information</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="grid grid-cols-2 gap-6">
                                     <div>
                                         <label className="block text-label-md text-on-surface-variant mb-2">
                                             Full Name

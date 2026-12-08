@@ -12,9 +12,7 @@ const Pricing: FC = () => (
                 </p>
             </div>
 
-            {/* Pricing Cards */}
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                {/* Standard Monthly */}
                 <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col h-full hover:shadow-lg hover:border-primary transition-all">
                     <div className="flex justify-between items-start mb-6">
                         <div>
@@ -60,7 +58,6 @@ const Pricing: FC = () => (
                     </Button>
                 </div>
 
-                {/* Standard Annual (Best Value) */}
                 <div className="bg-surface-container-lowest border-2 border-primary/20 rounded-xl p-8 flex flex-col h-full relative overflow-hidden hover:shadow-lg transition-all">
                     <div className="absolute top-0 right-0 bg-primary text-on-primary text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-wider">
                         Best Value
@@ -112,7 +109,6 @@ const Pricing: FC = () => (
                     </Button>
                 </div>
 
-                {/* Premium Annual */}
                 <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col h-full hover:shadow-lg hover:border-primary transition-all">
                     <div className="flex justify-between items-start mb-6">
                         <div>

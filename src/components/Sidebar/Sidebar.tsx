@@ -9,8 +9,7 @@ const Sidebar = () => {
     const location = useLocation();
 
     return (
-        <nav className="fixed top-0 left-0 z-50 hidden h-screen w-64 flex-col border-r border-outline-variant bg-surface px-4 py-8 md:flex">
-            {/* Logo Section */}
+        <nav className="fixed top-0 left-0 z-50 flex h-screen w-64 flex-col border-r border-outline-variant bg-surface px-4 py-8">
             <div className="mb-8 px-4">
                 <div className="flex items-center gap-3">
                     <div className="flex h-8 w-8 items-center justify-center rounded bg-primary">
@@ -23,7 +22,6 @@ const Sidebar = () => {
                 </div>
             </div>
 
-            {/* Navigation Links */}
             <div className="flex-1 space-y-1">
                 {navItems.map((item) => {
                     const isActive = location.pathname === item.path;

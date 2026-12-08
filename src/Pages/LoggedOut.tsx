@@ -5,16 +5,13 @@ import { Home, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const LoggedOut = () => {
-    // If you have auth state management, you might want to clear any remaining tokens/state here
     React.useEffect(() => {
-        // Clear any auth tokens from localStorage if needed
         localStorage.removeItem('authToken');
     }, []);
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-gray-50">
             <div className="max-w-md w-full space-y-6">
-                {/* Status Alert */}
                 <Alert className="border-blue-200 bg-blue-50">
                     <AlertCircle className="h-5 w-5" color="#959595" />
                     <AlertTitle className="text-tetherBlue">Successfully Logged Out</AlertTitle>
@@ -23,7 +20,6 @@ const LoggedOut = () => {
                     </AlertDescription>
                 </Alert>
 
-                {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
                     <a
                         href="/"
@@ -34,7 +30,6 @@ const LoggedOut = () => {
                     </a>
                 </div>
 
-                {/* Additional Information */}
                 <div className="text-center mt-8 text-sm text-shadesMetal">
                     <p>Thank you for using our application.</p>
                     <p className="mt-2">

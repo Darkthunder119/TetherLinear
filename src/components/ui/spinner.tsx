@@ -4,10 +4,8 @@ import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
-// Define the spinner styles as a constant for better readability and maintainability
 const spinnerStyles = 'border-4 rounded-full animate-spin';
 
-// Define the default colors for the spinner
 const defaultSpinnerColors = {
     border: 'primaryPetrol',
     borderTop: 'transparent',
@@ -21,12 +19,6 @@ interface LoadingSpinnerProps extends React.HTMLAttributes<HTMLDivElement> {
     size?: number | string;
 }
 
-/**
- * A simple loading spinner component.
- *
- * @param props - The props for the component.
- * @returns The loading spinner element.
- */
 const LoadingSpinner = React.forwardRef<HTMLDivElement, LoadingSpinnerProps>((props, ref) => {
     const { className, borderColor, borderTopColor, size, ...rest } = props;
 

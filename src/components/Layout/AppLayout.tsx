@@ -17,11 +17,12 @@ const AppLayout: FC = () => {
         return handle?.title ?? current;
     }, '');
 
+    // TODO: Responsive exercise - authenticated shell, settings, and board are desktop-only by design.
     return (
-        <div className="min-h-screen bg-surface">
+        <div className="min-h-screen min-w-[1280px] bg-surface">
             <Sidebar />
             <TopBar title={title} />
-            <main className="ml-0 px-6 pt-24 pb-8 md:ml-64 md:px-8">
+            <main className="ml-64 px-8 pt-24 pb-8">
                 <Outlet />
             </main>
         </div>
