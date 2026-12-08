@@ -87,6 +87,11 @@ export const resetDevUser = (): User => {
     return DEFAULT_DEV_USER;
 };
 
+/**
+ * Builds a minimal Firebase User mock for local dev sessions.
+ * Assumption: Auth and UI consumers only rely on uid, email, displayName, photoURL,
+ * emailVerified, isAnonymous, providerId, and getIdToken().
+ */
 export const getDevFirebaseUser = (): FirebaseUser => {
     const user = getDevUser();
 

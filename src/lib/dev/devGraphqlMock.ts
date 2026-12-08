@@ -109,6 +109,11 @@ const OPERATION_HANDLERS: Record<string, (variables: Record<string, unknown>) =>
     DeleteUser: handleDeleteUser,
 };
 
+/**
+ * Returns a mocked GraphQL Response for supported user operations in local dev.
+ * Assumption: Requests send a JSON body with operationName or a named query/mutation;
+ * unrecognized operations return null and fall through to network fetch.
+ */
 export const tryHandleDevGraphqlFetch = (options?: RequestInit): Response | null => {
     const body = parseRequestBody(options);
     const operationName = body ? resolveOperationName(body) : null;

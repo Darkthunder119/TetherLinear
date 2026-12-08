@@ -97,7 +97,6 @@ const Login: FC = () => (
                             <GoogleLogin simple={true} />
                             {/* GitHub Login */}
                             <GithubLogin simple={true} />
-                            {/* Local Dev Dummy Login */}
                             {import.meta.env.DEV && <DevLogin />}
                         </form>
                     </div>
