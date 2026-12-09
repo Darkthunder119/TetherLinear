@@ -35,6 +35,8 @@
         "dev": "vite",
         "build": "vite build",
         "preview": "vite preview",
+        "test": "vitest run",
+        "test:watch": "vitest",
         "codegen": "graphql-codegen --config src/codegen.ts",
         "codegen:watch": "graphql-codegen --config src/codegen.ts --watch",
         "lint": "eslint src/ --ext .ts,.tsx,.js,.jsx --fix && prettier --write 'src/**/*.{ts,tsx,js,jsx}'",
@@ -58,6 +60,7 @@
         "@eslint/js": "^10.0.1",
         "@graphql-codegen/cli": "^7.2.0",
         "@graphql-codegen/client-preset": "^6.1.0",
+        "@testing-library/dom": "^10.4.1",
         "@testing-library/jest-dom": "^7.0.0",
         "@testing-library/react": "^16.3.2",
         "@testing-library/user-event": "^14.6.1",
@@ -80,12 +83,14 @@
         "eslint-plugin-react-refresh": "^0.5.3",
         "globals": "^17.7.0",
         "husky": "^9.1.7",
+        "jsdom": "^31.0.1",
         "lint-staged": "^17.2.0",
         "postcss": "^8.5.23",
         "prettier": "^3.9.6",
         "tailwindcss": "^4.3.3",
         "typescript": "^6.0.3",
-        "vite": "^8.1.5"
+        "vite": "^8.1.5",
+        "vitest": "^5.1.2"
     },
     "lint-staged": {
         "**/*.{js,jsx,ts,tsx}": [
