@@ -24,7 +24,7 @@ const TopBar: React.FC<TopBarProps> = ({ title, userAvatar }) => {
                 <h1 className="font-headline-md text-headline-md font-bold text-primary">{title}</h1>
             </div>
             <div className="flex items-center gap-4">
-                <div className="hidden sm:flex items-center gap-3 pl-4">
+                <div className="flex items-center gap-3 pl-4">
                     <Avatar className="h-8 w-8 bg-primary">
                         <AvatarImage
                             src={currentUser?.photoURL || userAvatar || undefined}

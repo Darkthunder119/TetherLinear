@@ -1,12 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* Font Families - Tether Design System */
   --font-sans: 'Inter', sans-serif;
   --font-heading: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Primary Colors - Tether Blue */
   --color-primary: #2563eb;
   --color-primary-dark: #1e40af;
   --color-primary-light: #dbeafe;
@@ -14,19 +12,16 @@
   --color-primary-container: #2563eb;
   --color-on-primary-container: #eeefff;
 
-  /* Secondary Colors - Deep Navy */
   --color-secondary: #0f172a;
   --color-on-secondary: #ffffff;
   --color-secondary-container: #dae2fd;
   --color-on-secondary-container: #5c647a;
 
-  /* Tertiary Colors - Slate */
   --color-tertiary: #64748b;
   --color-on-tertiary: #ffffff;
   --color-tertiary-container: #5e6e85;
   --color-on-tertiary-container: #e9f0ff;
 
-  /* Surface & Background Colors */
   --color-surface: #faf8ff;
   --color-surface-dim: #d9d9e5;
   --color-surface-bright: #faf8ff;
@@ -40,11 +35,9 @@
   --color-inverse-surface: #2e3039;
   --color-inverse-on-surface: #f0f0fb;
 
-  /* Outline */
   --color-outline: #737686;
   --color-outline-variant: #c3c6d7;
 
-  /* Error/Status Colors */
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
   --color-error-container: #ffdad6;
@@ -52,7 +45,6 @@
   --color-success: #00a86b;
   --color-warning: #ffc006;
 
-  /* Semantic/UI Colors */
   --color-white: #ffffff;
   --color-black: #191b23;
   --color-text-primary: #191b23;
@@ -61,7 +53,6 @@
   --color-border-light: #c3c6d7;
   --color-background: #faf8ff;
 
-  /* Spacing - 4px Baseline Grid */
   --spacing-xxs: 4px;
   --spacing-xs: 8px;
   --spacing-s: 12px;
@@ -72,16 +63,13 @@
   --spacing-3xl: 48px;
   --spacing-4xl: 64px;
 
-  /* Border Radius - Soft Shape Language */
   --radius: 4px;
   --radius-lg: 8px;
   --radius-xl: 12px;
   --radius-full: 9999px;
 }
 
-/* Tether Design System - Elevation & Shadows */
 @layer utilities {
-  /* Font Utility Classes */
   .font-headline-xl {
     font-family: var(--font-heading);
   }
@@ -114,7 +102,6 @@
     font-family: var(--font-mono);
   }
 
-  /* Surface Elevation Levels */
   .surface-0 {
     background-color: var(--color-background);
   }
@@ -130,7 +117,6 @@
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
   }
 
-  /* Typography Scale - Headline */
   .text-headline-xl {
     font-size: 36px;
     font-weight: 700;
@@ -151,7 +137,6 @@
     line-height: 26px;
   }
 
-  /* Typography Scale - Body */
   .text-body-lg {
     font-size: 16px;
     font-weight: 400;
@@ -170,7 +155,6 @@
     line-height: 18px;
   }
 
-  /* Typography Scale - Label */
   .text-label-md {
     font-size: 12px;
     font-weight: 600;
@@ -178,7 +162,6 @@
     letter-spacing: 0.01em;
   }
 
-  /* Typography Scale - Monospace */
   .text-mono-sm {
     font-family: var(--font-mono);
     font-size: 12px;
@@ -186,14 +169,12 @@
     line-height: 16px;
   }
 
-  /* Focus Ring - Tether Blue Glow */
   .focus-ring {
     outline: none;
     border-color: var(--color-primary);
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
   }
 
-  /* Utility Backgrounds */
   .bg-gradientRadial {
     background-image: radial-gradient(var(--tw-gradient-stops));
   }
@@ -203,7 +184,6 @@
   }
 }
 
-/* Custom Animations */
 @layer utilities {
   .animate-spin-slow {
     animation: spin 3s linear infinite;
@@ -232,7 +212,6 @@
   }
 }
 
-/* Dark Mode Support */
 @media (prefers-color-scheme: dark) {
   .dark {
     color-scheme: dark;

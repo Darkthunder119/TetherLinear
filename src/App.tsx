@@ -5,12 +5,12 @@ import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/lib/context/AuthContext';
 import { UserProvider } from '@/lib/context/UserContext';
 import { client } from '@/lib/urqlClient';
+import BoardPage from '@/Pages/BoardPage';
 import Error from '@/Pages/Error';
 import HomePage from '@/Pages/HomePage';
 import LoggedOut from '@/Pages/LoggedOut';
 import Settings from '@/Pages/Settings';
 
-// Router configuration
 const router = createBrowserRouter([
     {
         path: '/',
@@ -19,11 +19,17 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <Navigate to="/settings" replace />,
+                element: <Navigate to="/board" replace />,
+            },
+            {
+                path: 'board',
+                element: <BoardPage />,
+                handle: { title: 'Board' },
             },
             {
                 path: 'settings',
                 element: <Settings />,
+                handle: { title: 'Settings' },
             },
         ],
     },
