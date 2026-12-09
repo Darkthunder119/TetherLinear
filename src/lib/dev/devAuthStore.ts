@@ -1,4 +1,4 @@
-import type { User as FirebaseUser } from 'firebase/auth';
+import type { IdTokenResult, User as FirebaseUser, UserInfo } from 'firebase/auth';
 
 import type { User } from '@/lib/constants/types';
 
@@ -88,25 +88,50 @@ export const resetDevUser = (): User => {
 };
 
 /**
- * Builds a minimal Firebase User mock for local dev sessions.
- * Assumption: Auth and UI consumers only rely on uid, email, displayName, photoURL,
- * emailVerified, isAnonymous, providerId, and getIdToken().
+ * Builds a Firebase User implementation for local dev sessions.
  */
 export const getDevFirebaseUser = (): FirebaseUser => {
     const user = getDevUser();
-
-    const mockUser = {
-        uid: user.firebaseUser || 'dev-firebase-uid',
+    const uid = user.firebaseUser || 'dev-firebase-uid';
+    const displayName = user.fullname || user.username;
+    const providerProfile: UserInfo = {
+        uid,
         email: user.email,
-        displayName: user.fullname || user.username,
+        displayName,
         photoURL: null,
-        emailVerified: true,
-        isAnonymous: false,
+        phoneNumber: null,
         providerId: 'firebase',
-        getIdToken: async () => 'dev-mock-firebase-token',
+    };
+    const tokenResult: IdTokenResult = {
+        token: 'dev-mock-firebase-token',
+        expirationTime: new Date(Date.now() + 3600 * 1000).toUTCString(),
+        authTime: user.updatedAt,
+        issuedAtTime: user.updatedAt,
+        signInProvider: 'firebase',
+        signInSecondFactor: null,
+        claims: {},
     };
 
-    return mockUser as unknown as FirebaseUser;
+    return {
+        ...providerProfile,
+        emailVerified: true,
+        isAnonymous: false,
+        tenantId: null,
+        refreshToken: 'dev-mock-refresh-token',
+        metadata: {
+            creationTime: user.createdAt,
+            lastSignInTime: user.updatedAt,
+        },
+        providerData: [providerProfile],
+        getIdToken: async () => tokenResult.token,
+        getIdTokenResult: async () => tokenResult,
+        reload: async () => undefined,
+        delete: async () => {
+            resetDevUser();
+            endDevSession();
+        },
+        toJSON: () => ({ ...providerProfile }),
+    };
 };
 
 export const startDevSession = (): FirebaseUser => {

@@ -25,16 +25,41 @@ const jsonResponse = (data: Record<string, unknown>): Response =>
         },
     });
 
-const parseRequestBody = (options?: RequestInit): GraphqlRequestBody | null => {
-    if (!options?.body || typeof options.body !== 'string') {
+const parseBodyFromUrl = (input?: RequestInfo | URL): GraphqlRequestBody | null => {
+    if (!input) {
         return null;
     }
 
+    const rawUrl = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+
     try {
-        return JSON.parse(options.body) as GraphqlRequestBody;
+        const parsedUrl = new URL(rawUrl, 'http://localhost');
+        const query = parsedUrl.searchParams.get('query') ?? undefined;
+        const operationName = parsedUrl.searchParams.get('operationName') ?? undefined;
+        const rawVariables = parsedUrl.searchParams.get('variables');
+
+        if (!query && !operationName) {
+            return null;
+        }
+
+        const variables = rawVariables ? (JSON.parse(rawVariables) as Record<string, unknown>) : undefined;
+
+        return { operationName, query, variables };
     } catch {
         return null;
     }
+};
+
+const parseRequest = (input?: RequestInfo | URL, options?: RequestInit): GraphqlRequestBody | null => {
+    if (options?.body && typeof options.body === 'string') {
+        try {
+            return JSON.parse(options.body) as GraphqlRequestBody;
+        } catch {
+            return null;
+        }
+    }
+
+    return parseBodyFromUrl(input);
 };
 
 const resolveOperationName = (body: GraphqlRequestBody): string | null => {
@@ -111,11 +136,11 @@ const OPERATION_HANDLERS: Record<string, (variables: Record<string, unknown>) =>
 
 /**
  * Returns a mocked GraphQL Response for supported user operations in local dev.
- * Assumption: Requests send a JSON body with operationName or a named query/mutation;
- * unrecognized operations return null and fall through to network fetch.
+ * Assumption: Requests use either a JSON POST body or urql GET query params with operationName
+ * or a named query/mutation; unrecognized operations return null and fall through to network fetch.
  */
-export const tryHandleDevGraphqlFetch = (options?: RequestInit): Response | null => {
-    const body = parseRequestBody(options);
+export const tryHandleDevGraphqlFetch = (input?: RequestInfo | URL, options?: RequestInit): Response | null => {
+    const body = parseRequest(input, options);
     const operationName = body ? resolveOperationName(body) : null;
     const handler = operationName ? OPERATION_HANDLERS[operationName] : undefined;
 

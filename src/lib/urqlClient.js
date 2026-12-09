@@ -6,7 +6,7 @@ import auth from './firebase';
 
 const tokenFetch = async (url, options) => {
     if (import.meta.env.DEV && isDevSessionActive()) {
-        const mockedResponse = tryHandleDevGraphqlFetch(options);
+        const mockedResponse = tryHandleDevGraphqlFetch(url, options);
 
         if (mockedResponse) {
             return mockedResponse;

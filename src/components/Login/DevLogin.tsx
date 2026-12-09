@@ -48,9 +48,13 @@ const DevLogin: FC = () => {
         }
 
         const result = await client
-            .query(GetUserDocument, {
-                firebaseUser: devUser.uid,
-            })
+            .query(
+                GetUserDocument,
+                {
+                    firebaseUser: devUser.uid,
+                },
+                { requestPolicy: 'network-only' },
+            )
             .toPromise();
 
         const userData = result.data?.user;

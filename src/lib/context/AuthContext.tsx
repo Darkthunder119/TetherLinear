@@ -77,11 +77,13 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
 
     const signIn = async (auth: Auth, provider: string): Promise<User | null> => {
         try {
+            const result = await signInWithPopup(auth, returnedProvider(provider));
+
             if (import.meta.env.DEV && isDevSessionActive()) {
                 endDevSession();
             }
 
-            const result = await signInWithPopup(auth, returnedProvider(provider));
+            setCurrentUser(result.user);
 
             return result.user;
         } catch (error) {
