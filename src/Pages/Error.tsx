@@ -11,7 +11,7 @@ const Error = () => {
             <div className="flex justify-center items-center gap-2 text-tetherBlue">
                 <div>{error.statusText || 'Oops! An unexpected error occurred'}</div>
             </div>
-            <Link to={currentUser ? '/settings' : '/'} className="underline">
+            <Link to={currentUser ? '/board' : '/'} className="underline">
                 Return to Home Page
             </Link>
         </div>
