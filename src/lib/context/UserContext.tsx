@@ -3,6 +3,7 @@ import { createContext, FC, ReactNode, useState, useEffect } from 'react';
 import { useClient } from 'urql';
 
 import type { User } from '@/lib/constants/types';
+import { DEV_USER_UPDATED_EVENT, isDevSessionActive } from '@/lib/dev/devAuthStore';
 import { GetUserDocument } from '@/lib/graphql/generated/graphql';
 import { useAuth } from '@/lib/helpers/useAuth';
 
@@ -19,8 +20,25 @@ interface UserProviderProps {
 
 export const UserProvider: FC<UserProviderProps> = ({ children }) => {
     const [user, setUser] = useState<User | null>(null);
+    const [devUserVersion, setDevUserVersion] = useState(0);
     const { currentUser } = useAuth();
     const client = useClient();
+
+    useEffect(() => {
+        if (!import.meta.env.DEV) {
+            return;
+        }
+
+        const handleDevUserUpdated = () => {
+            setDevUserVersion((prev) => prev + 1);
+        };
+
+        window.addEventListener(DEV_USER_UPDATED_EVENT, handleDevUserUpdated);
+
+        return () => {
+            window.removeEventListener(DEV_USER_UPDATED_EVENT, handleDevUserUpdated);
+        };
+    }, []);
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -31,10 +49,15 @@ export const UserProvider: FC<UserProviderProps> = ({ children }) => {
             }
 
             try {
+                const useNetworkOnly = import.meta.env.DEV && isDevSessionActive();
                 const result = await client
-                    .query(GetUserDocument, {
-                        firebaseUser: currentUser.uid,
-                    })
+                    .query(
+                        GetUserDocument,
+                        {
+                            firebaseUser: currentUser.uid,
+                        },
+                        useNetworkOnly ? { requestPolicy: 'network-only' } : undefined,
+                    )
                     .toPromise();
 
                 if (result.data?.user) {
@@ -57,7 +80,7 @@ export const UserProvider: FC<UserProviderProps> = ({ children }) => {
         };
 
         fetchUser();
-    }, [currentUser?.uid, client]);
+    }, [currentUser?.uid, client, devUserVersion]);
 
     return <UserContext.Provider value={{ user, setUser }}>{children}</UserContext.Provider>;
 };
