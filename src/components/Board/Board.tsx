@@ -27,7 +27,7 @@ const Board = ({ lanes, onMoveCard, collapseLane }: BoardProps) => {
 
     return (
         <DragDropContext onDragEnd={handleDragEnd}>
-            <div className="flex h-full flex-wrap items-start gap-4 overflow-auto pb-1 [contain:paint] md:flex-nowrap">
+            <div className="flex h-full flex-wrap items-start gap-4 overflow-auto pb-1 md:flex-nowrap">
                 {lanes.map((lane) => (
                     <SwimLane key={lane.id} lane={lane} collapseLane={collapseLane} />
                 ))}
