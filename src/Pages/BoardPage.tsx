@@ -4,7 +4,7 @@ import Board from '@/components/Board/Board';
 import { useBoard } from '@/lib/helpers/useBoard';
 
 const BoardPage: FC = () => {
-    const { lanes, moveCard } = useBoard();
+    const { lanes, moveCard, collapseLane } = useBoard();
     const ticketCount = lanes.reduce((total, lane) => total + lane.cards.length, 0);
 
     return (
@@ -17,7 +17,7 @@ const BoardPage: FC = () => {
             </div>
 
             <div className="min-h-0 flex-1 rounded-xl bg-surface-container-low p-4">
-                <Board lanes={lanes} onMoveCard={moveCard} />
+                <Board lanes={lanes} onMoveCard={moveCard} collapseLane={collapseLane} />
             </div>
         </div>
     );

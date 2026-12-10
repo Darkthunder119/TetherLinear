@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import { Droppable } from '@hello-pangea/dnd';
 
 import type { LaneAccent, SwimLane as SwimLaneModel } from '@/lib/constants/board';
@@ -14,11 +16,27 @@ const LANE_ACCENTS: Record<LaneAccent, string> = {
 
 interface SwimLaneProps {
     lane: SwimLaneModel;
+    collapseLane: (laneId: string) => void;
 }
 
-const SwimLane = ({ lane }: SwimLaneProps) => (
-    <section className="flex min-h-full w-[320px] shrink-0 flex-col" aria-label={lane.title}>
-        <header className="sticky top-0 z-10 flex items-center gap-2 bg-surface-container-low px-1 pt-1 pb-3">
+const SwimLane = memo(({ lane, collapseLane }: SwimLaneProps) => (
+    <section
+        className={cn(
+            'flex min-h-full shrink-0',
+            lane.isCollapsed ? 'w-auto flex-row' : 'w-full md:w-[320px] flex-col',
+        )}
+        aria-label={lane.title}
+    >
+        <header
+            className={cn(
+                'sticky top-0 z-10 flex items-center gap-2 bg-surface-container-low px-1 pt-1 pb-3',
+                lane.isCollapsed && '[writing-mode:vertical-rl] rounded-full pb-6',
+            )}
+            id={lane.id}
+            onClick={() => {
+                collapseLane(lane.id);
+            }}
+        >
             <span className={cn('material-symbols-outlined text-[20px]', LANE_ACCENTS[lane.accent])} aria-hidden="true">
                 {lane.icon}
             </span>
@@ -26,8 +44,8 @@ const SwimLane = ({ lane }: SwimLaneProps) => (
             <span className="rounded-full bg-surface-container-high px-2 py-0.5 text-[11px] font-semibold text-on-surface-variant">
                 {lane.cards.length}
             </span>
+            <span className={cn('material-symbols-outlined text-[20px]')}>arrow_drop_down</span>
         </header>
-
         <Droppable droppableId={lane.id}>
             {(provided, snapshot) => (
                 <div
@@ -36,6 +54,7 @@ const SwimLane = ({ lane }: SwimLaneProps) => (
                     className={cn(
                         'flex min-h-[120px] flex-col gap-3 rounded-xl p-1 transition-colors',
                         snapshot.isDraggingOver && 'bg-primary/5 ring-1 ring-primary/20 ring-inset',
+                        lane.isCollapsed && 'hidden',
                     )}
                 >
                     {lane.cards.map((card, index) => (
@@ -52,6 +71,6 @@ const SwimLane = ({ lane }: SwimLaneProps) => (
             )}
         </Droppable>
     </section>
-);
+));
 
 export default SwimLane;

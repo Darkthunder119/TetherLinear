@@ -17,6 +17,7 @@ const makeLane = (id: string, cards: KanbanCard[]): SwimLane => ({
     title: id,
     icon: 'circle',
     accent: 'slate',
+    isCollapsed: false,
     cards,
 });
 
