@@ -1,7 +1,8 @@
-import { FC } from 'react';
+import { FC, useEffect, useState } from 'react';
 
-import { Outlet, useMatches } from 'react-router-dom';
+import { Outlet, useLocation, useMatches } from 'react-router-dom';
 
+import MobileSidebar from '@/components/Sidebar/MobileSidebar';
 import Sidebar from '@/components/Sidebar/Sidebar';
 import TopBar from '@/components/TopBar/TopBar';
 
@@ -11,18 +12,40 @@ interface RouteHandle {
 
 const AppLayout: FC = () => {
     const matches = useMatches();
+    const location = useLocation();
+    const [mobileNavOpen, setMobileNavOpen] = useState(false);
+    const [lastPathname, setLastPathname] = useState(location.pathname);
+
     const title = matches.reduce((current, match) => {
         const handle = match.handle as RouteHandle | undefined;
 
         return handle?.title ?? current;
     }, '');
 
-    // TODO: Responsive exercise - authenticated shell, settings, and board are desktop-only by design.
+    if (location.pathname !== lastPathname) {
+        setLastPathname(location.pathname);
+        setMobileNavOpen(false);
+    }
+
+    useEffect(() => {
+        const desktopQuery = window.matchMedia('(min-width: 768px)');
+        const handleChange = (event: MediaQueryListEvent): void => {
+            if (event.matches) {
+                setMobileNavOpen(false);
+            }
+        };
+
+        desktopQuery.addEventListener('change', handleChange);
+
+        return () => desktopQuery.removeEventListener('change', handleChange);
+    }, []);
+
     return (
-        <div className="min-h-screen min-w-[1280px] bg-surface">
+        <div className="min-h-screen bg-surface">
             <Sidebar />
-            <TopBar title={title} />
-            <main className="ml-64 px-8 pt-24 pb-8">
+            <MobileSidebar open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
+            <TopBar title={title} menuOpen={mobileNavOpen} onMenuClick={() => setMobileNavOpen(true)} />
+            <main className="px-4 pt-24 pb-8 sm:px-6 md:ml-64 md:px-8">
                 <Outlet />
             </main>
         </div>
