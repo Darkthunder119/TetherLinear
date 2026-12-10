@@ -17,6 +17,7 @@ const makeLane = (id: string, cards: KanbanCard[]): SwimLane => ({
     title: id,
     icon: 'circle',
     accent: 'slate',
+    isCollapsed: false,
     cards,
 });
 
@@ -121,5 +122,34 @@ describe('useBoard', () => {
 
         expect(getCardIds(initialLanes, 'todo')).toEqual(['a', 'b', 'c']);
         expect(getCardIds(initialLanes, 'done')).toEqual([]);
+    });
+
+    it('collapses and expands a lane without affecting other lanes', () => {
+        const { result } = renderHook(() => useBoard(buildLanes()));
+
+        act(() => {
+            result.current.collapseLane('doing');
+        });
+
+        expect(getLane(result.current.lanes, 'doing').isCollapsed).toBe(true);
+        expect(getLane(result.current.lanes, 'todo').isCollapsed).toBe(false);
+        expect(getLane(result.current.lanes, 'done').isCollapsed).toBe(false);
+
+        act(() => {
+            result.current.collapseLane('doing');
+        });
+
+        expect(getLane(result.current.lanes, 'doing').isCollapsed).toBe(false);
+    });
+
+    it('ignores collapse requests for unknown lanes', () => {
+        const { result } = renderHook(() => useBoard(buildLanes()));
+        const initialLanes = result.current.lanes;
+
+        act(() => {
+            result.current.collapseLane('missing');
+        });
+
+        expect(result.current.lanes).toBe(initialLanes);
     });
 });

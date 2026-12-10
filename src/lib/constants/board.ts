@@ -33,6 +33,7 @@ export interface SwimLane {
     title: string;
     icon: string;
     accent: LaneAccent;
+    isCollapsed: boolean;
     cards: KanbanCard[];
 }
 
@@ -57,6 +58,7 @@ export const BOARD_LANES: SwimLane[] = [
         title: 'To Do',
         icon: 'radio_button_unchecked',
         accent: 'slate',
+        isCollapsed: false,
         cards: [
             {
                 id: 'card-101',
@@ -92,6 +94,7 @@ export const BOARD_LANES: SwimLane[] = [
         title: 'In Progress',
         icon: 'timelapse',
         accent: 'blue',
+        isCollapsed: false,
         cards: [
             {
                 id: 'card-108',
@@ -127,6 +130,7 @@ export const BOARD_LANES: SwimLane[] = [
         title: 'In Review',
         icon: 'visibility',
         accent: 'amber',
+        isCollapsed: false,
         cards: [
             {
                 id: 'card-115',
@@ -153,6 +157,7 @@ export const BOARD_LANES: SwimLane[] = [
         title: 'Done',
         icon: 'check_circle',
         accent: 'green',
+        isCollapsed: false,
         cards: [
             {
                 id: 'card-121',

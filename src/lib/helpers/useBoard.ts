@@ -9,6 +9,16 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
 export const useBoard = (initialLanes: SwimLane[] = BOARD_LANES) => {
     const [lanes, setLanes] = useState<SwimLane[]>(() => cloneLanes(initialLanes));
 
+    const collapseLane = useCallback((laneId: string) => {
+        setLanes((current) => {
+            if (!current.some((lane) => lane.id === laneId)) {
+                return current;
+            }
+
+            return current.map((lane) => (lane.id === laneId ? { ...lane, isCollapsed: !lane.isCollapsed } : lane));
+        });
+    }, []);
+
     const moveCard = useCallback((cardId: string, toLaneId: string, toIndex: number) => {
         setLanes((current) => {
             const sourceLane = current.find((lane) => lane.cards.some((card) => card.id === cardId));
@@ -40,5 +50,5 @@ export const useBoard = (initialLanes: SwimLane[] = BOARD_LANES) => {
         });
     }, []);
 
-    return { lanes, moveCard };
+    return { lanes, moveCard, collapseLane };
 };
