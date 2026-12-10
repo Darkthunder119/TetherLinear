@@ -51,9 +51,6 @@ const Login: FC = () => (
             <div className="max-w-[1440px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
                 <div className="space-y-8">
                     <div className="space-y-4">
-                        <span className="inline-flex items-center px-3 py-1 bg-primary-fixed text-on-primary-fixed font-label-md rounded-full">
-                            New Release v2.4
-                        </span>
                         <h1 className="font-headline-xl text-headline-xl text-on-surface max-w-xl">
                             Streamline your workflow with <span className="text-primary">Tether</span>
                         </h1>
