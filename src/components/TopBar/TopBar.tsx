@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/helpers/useAuth';
+import { getAvatarSrc, getDisplayName, getInitial } from '@/lib/helpers/userDisplay';
 
 interface TopBarProps {
     title: string;
@@ -15,13 +16,6 @@ interface TopBarProps {
 interface TopBarUserActionsProps {
     userAvatar?: string;
 }
-
-const getAvatarSrc = (photoURL?: string | null, userAvatar?: string): string | undefined =>
-    photoURL || userAvatar || undefined;
-
-const getDisplayName = (displayName?: string | null): string => displayName || 'User';
-
-const getInitial = (displayName?: string | null): string => displayName?.charAt(0).toUpperCase() || 'U';
 
 const TopBarUserActions = ({ userAvatar }: TopBarUserActionsProps): React.ReactElement => {
     const { signOut, currentUser } = useAuth();
@@ -77,7 +71,9 @@ const TopBar: React.FC<TopBarProps> = ({ title, userAvatar, menuOpen, onMenuClic
             >
                 <Menu className="h-5 w-5" />
             </Button>
-            <h1 className="truncate font-headline-md text-headline-md font-bold text-primary">{title}</h1>
+            <h1 title={title} className="truncate font-headline-md text-headline-md font-bold text-primary">
+                {title}
+            </h1>
         </div>
         <TopBarUserActions userAvatar={userAvatar} />
     </header>
