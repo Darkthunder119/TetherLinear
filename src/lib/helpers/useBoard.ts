@@ -10,9 +10,13 @@ export const useBoard = (initialLanes: SwimLane[] = BOARD_LANES) => {
     const [lanes, setLanes] = useState<SwimLane[]>(() => cloneLanes(initialLanes));
 
     const collapseLane = useCallback((laneId: string) => {
-        setLanes((current) =>
-            current.map((lane) => (lane.id === laneId ? { ...lane, isCollapsed: !lane.isCollapsed } : lane)),
-        );
+        setLanes((current) => {
+            if (!current.some((lane) => lane.id === laneId)) {
+                return current;
+            }
+
+            return current.map((lane) => (lane.id === laneId ? { ...lane, isCollapsed: !lane.isCollapsed } : lane));
+        });
     }, []);
 
     const moveCard = useCallback((cardId: string, toLaneId: string, toIndex: number) => {
