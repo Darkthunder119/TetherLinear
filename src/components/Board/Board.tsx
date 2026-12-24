@@ -1,6 +1,7 @@
-import { DragDropContext, type DropResult } from '@hello-pangea/dnd';
+import { DragDropContext } from '@hello-pangea/dnd';
 
 import type { SwimLane as SwimLaneModel } from '@/lib/constants/board';
+import { createBoardDragEndHandler } from '@/lib/helpers/boardDrag';
 
 import SwimLane from './SwimLane';
 
@@ -11,19 +12,7 @@ interface BoardProps {
 }
 
 const Board = ({ lanes, onMoveCard, collapseLane }: BoardProps) => {
-    const handleDragEnd = (result: DropResult) => {
-        const { destination, draggableId, source } = result;
-
-        if (!destination) {
-            return;
-        }
-
-        if (destination.droppableId === source.droppableId && destination.index === source.index) {
-            return;
-        }
-
-        onMoveCard(draggableId, destination.droppableId, destination.index);
-    };
+    const handleDragEnd = createBoardDragEndHandler(onMoveCard);
 
     return (
         <DragDropContext onDragEnd={handleDragEnd}>

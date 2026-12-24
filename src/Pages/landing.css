@@ -39,7 +39,6 @@
     letter-spacing: 0.005em;
 }
 
-/* Header */
 .landing-header {
     position: sticky;
     top: 0;
@@ -95,7 +94,6 @@
     outline-offset: 3px;
 }
 
-/* Hero */
 .landing-hero {
     position: relative;
     overflow-x: clip;
@@ -114,7 +112,6 @@
     pointer-events: none;
 }
 
-/* Ticket-style sign-in panel */
 .auth-ticket {
     position: relative;
     width: 100%;
@@ -159,115 +156,6 @@
     right: -8px;
 }
 
-.landing .landing-auth-btn {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 0 16px;
-    border: 1.5px solid var(--lp-ink);
-    border-radius: 7px;
-    background: var(--lp-surface);
-    color: var(--lp-ink);
-    font-family: var(--lp-body);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 3px 3px 0 rgba(15, 30, 43, 0.16);
-    transition:
-        transform 140ms ease,
-        box-shadow 140ms ease,
-        background-color 140ms ease;
-}
-
-.landing .landing-auth-btn:hover {
-    background: #f6f9f7;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 rgba(15, 30, 43, 0.24);
-}
-
-.landing .landing-auth-btn:active {
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 rgba(15, 30, 43, 0.2);
-}
-
-.landing .landing-auth-btn:focus-visible {
-    outline: 2px solid var(--lp-cobalt);
-    outline-offset: 3px;
-}
-
-.landing .landing-dev-btn {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1.5px dashed rgba(31, 78, 216, 0.55);
-    border-radius: 7px;
-    background: rgba(31, 78, 216, 0.06);
-    color: var(--lp-cobalt-deep);
-    font-family: var(--lp-body);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1;
-    cursor: pointer;
-    transition: background-color 140ms ease;
-}
-
-.landing .landing-dev-btn:hover {
-    background: rgba(31, 78, 216, 0.11);
-}
-
-.landing .landing-dev-btn:focus-visible {
-    outline: 2px solid var(--lp-cobalt);
-    outline-offset: 3px;
-}
-
-.auth-divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 18px 0 10px;
-    font-family: var(--lp-mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--lp-ink-faint);
-}
-
-.auth-divider::before,
-.auth-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--lp-line);
-}
-
-.landing .landing-reset-btn {
-    font-size: 12px;
-    color: var(--lp-ink-faint);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-    transition: color 140ms ease;
-}
-
-.landing .landing-reset-btn:hover {
-    color: var(--lp-cobalt);
-}
-
-.landing .landing-reset-btn:focus-visible {
-    outline: 2px solid var(--lp-cobalt);
-    outline-offset: 3px;
-    border-radius: 2px;
-}
-
-/* Board */
 .landing-dot {
     display: inline-block;
     width: 9px;
@@ -298,7 +186,6 @@
     outline-offset: -2px;
 }
 
-/* Flow section */
 .landing-chip {
     display: inline-flex;
     align-items: center;
@@ -388,7 +275,6 @@
     display: none;
 }
 
-/* Closing call to action */
 .landing-cta {
     position: relative;
     background-color: var(--lp-ink);

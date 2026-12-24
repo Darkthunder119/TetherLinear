@@ -10,37 +10,28 @@ import TetherMark from '@/components/Landing/TetherMark';
 import DevLogin from '@/components/Login/DevLogin';
 import GithubLogin from '@/components/Login/GithubLogin';
 import GoogleLogin from '@/components/Login/GoogleLogin';
-import { BOARD_LANES, type LaneAccent } from '@/lib/constants/board';
+import { BOARD_LANES } from '@/lib/constants/board';
 
 import './landing.css';
 
 const TICKET_COUNT = BOARD_LANES.reduce((total, lane) => total + lane.cards.length, 0);
 
-const FLOW_STEPS: Array<{ lane: string; accent: LaneAccent; body: string }> = [
-    {
-        lane: 'To do',
-        accent: 'slate',
-        body: 'New work waits here. Every card already shows its key, priority, tags, and owner.',
-    },
-    {
-        lane: 'In progress',
-        accent: 'blue',
-        body: 'Drag a ticket into this lane when work starts, then drop it anywhere in the stack to reorder.',
-    },
-    {
-        lane: 'In review',
-        accent: 'amber',
-        body: 'Keep an eye on what is waiting. Collapse any lane to a slim tab when you need less noise.',
-    },
-    {
-        lane: 'Done',
-        accent: 'green',
-        body: 'Finished work stays on the same board, so the state of the sprint never lives in two places.',
-    },
-];
+const FLOW_COPY: Record<string, string> = {
+    'todo': 'New work waits here. Every card already shows its key, priority, tags, and owner.',
+    'in-progress': 'Drag a ticket into this lane when work starts, then drop it anywhere in the stack to reorder.',
+    'in-review': 'Keep an eye on what is waiting. Collapse any lane to a slim tab when you need less noise.',
+    'done': 'Finished work stays on the same board, so the state of the sprint never lives in two places.',
+};
+
+const FLOW_STEPS = BOARD_LANES.map((lane) => ({
+    id: lane.id,
+    lane: lane.title,
+    accent: lane.accent,
+    body: FLOW_COPY[lane.id] ?? '',
+}));
 
 const Login: FC = () => (
-    <div className="landing min-h-screen">
+    <div id="top" className="landing min-h-screen">
         <header className="landing-header">
             <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
                 <a href="#top" className="flex items-center gap-2.5 rounded-md" aria-label="Tether, back to top">
@@ -62,7 +53,7 @@ const Login: FC = () => (
             </div>
         </header>
 
-        <main id="top">
+        <main>
             <section className="landing-hero">
                 <div className="relative z-10 mx-auto max-w-[1320px] px-5 pt-12 pb-16 sm:px-8 sm:pt-16 lg:pt-20 lg:pb-20">
                     <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] lg:gap-16">
@@ -174,7 +165,7 @@ const Login: FC = () => (
 
                     <ol className="landing-route">
                         {FLOW_STEPS.map((step, index) => (
-                            <li key={step.lane} className="landing-route-step">
+                            <li key={step.id} className="landing-route-step">
                                 <div className="landing-route-rail" aria-hidden="true">
                                     <span className={`landing-dot landing-dot-${step.accent}`} />
                                     {index < FLOW_STEPS.length - 1 && <span className="landing-route-line" />}
@@ -211,7 +202,6 @@ const Login: FC = () => (
                 </div>
             </section>
 
-            {/* TODO: Re-enable pricing once we have more features fleshed out. */}
             {/* <Pricing /> */}
         </main>
 

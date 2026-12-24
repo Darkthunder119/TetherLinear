@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/helpers/useAuth';
 import { handleCreateUser } from '@/lib/helpers/userCreationOnLogin';
 import { useUser } from '@/lib/helpers/useUser';
 
+import { SIMPLE_AUTH_BUTTON_CLASS } from './authButtonClass';
 import GitHubIcon from '../Decoration/GitHubIcon';
 import { Button } from '../ui/button';
 
@@ -45,7 +46,7 @@ const GithubLogin: FC<GithubLoginProps> = ({ simple = false }) => {
 
     if (simple) {
         return (
-            <button type="button" onClick={handleClick} className="landing-auth-btn">
+            <button type="button" onClick={handleClick} className={SIMPLE_AUTH_BUTTON_CLASS}>
                 <GitHubIcon className="h-[18px] w-[18px]" aria-hidden="true" />
                 Continue with GitHub
             </button>

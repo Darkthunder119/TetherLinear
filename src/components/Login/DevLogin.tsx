@@ -88,17 +88,30 @@ const DevLogin: FC = () => {
 
     return (
         <div>
-            <div className="auth-divider" aria-hidden="true">
+            <div
+                className="mt-[18px] mb-2.5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--lp-ink-faint,#5b6d7a)]"
+                aria-hidden="true"
+            >
+                <span className="h-px flex-1 bg-[var(--lp-line,rgba(15,30,43,0.16))]" />
                 <span>Local dev</span>
+                <span className="h-px flex-1 bg-[var(--lp-line,rgba(15,30,43,0.16))]" />
             </div>
 
-            <button type="button" onClick={handleDevLogin} className="landing-dev-btn">
+            <button
+                type="button"
+                onClick={handleDevLogin}
+                className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[7px] border-[1.5px] border-dashed border-[rgba(31,78,216,0.55)] bg-[rgba(31,78,216,0.06)] px-4 text-[14px] font-semibold leading-none text-[var(--lp-cobalt-deep,#163ca9)] transition-colors duration-[140ms] hover:bg-[rgba(31,78,216,0.11)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--lp-cobalt,#1f4ed8)]"
+            >
                 <Terminal className="h-4 w-4" aria-hidden="true" />
                 Continue as Dev User
             </button>
 
             <div className="mt-2.5 text-center">
-                <button type="button" onClick={handleReset} className="landing-reset-btn">
+                <button
+                    type="button"
+                    onClick={handleReset}
+                    className="cursor-pointer rounded-sm text-xs text-[var(--lp-ink-faint,#5b6d7a)] underline underline-offset-[3px] transition-colors duration-[140ms] hover:text-[var(--lp-cobalt,#1f4ed8)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--lp-cobalt,#1f4ed8)]"
+                >
                     Reset dummy user data
                 </button>
             </div>

@@ -1,25 +1,13 @@
-import { DragDropContext, Droppable, type DropResult } from '@hello-pangea/dnd';
+import { DragDropContext, Droppable } from '@hello-pangea/dnd';
 
 import KanbanCard from '@/components/Board/KanbanCard';
+import { createBoardDragEndHandler } from '@/lib/helpers/boardDrag';
 import { useBoard } from '@/lib/helpers/useBoard';
 import { cn } from '@/lib/utils';
 
 const LandingBoard = () => {
     const { lanes, moveCard } = useBoard();
-
-    const handleDragEnd = (result: DropResult) => {
-        const { destination, draggableId, source } = result;
-
-        if (!destination) {
-            return;
-        }
-
-        if (destination.droppableId === source.droppableId && destination.index === source.index) {
-            return;
-        }
-
-        moveCard(draggableId, destination.droppableId, destination.index);
-    };
+    const handleDragEnd = createBoardDragEndHandler(moveCard);
 
     return (
         <DragDropContext onDragEnd={handleDragEnd}>
