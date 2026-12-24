@@ -11,6 +11,8 @@ import { GetUserDocument, type GetUserQuery } from '@/lib/graphql/generated/grap
 import { useAuth } from '@/lib/helpers/useAuth';
 import { useUser } from '@/lib/helpers/useUser';
 
+import { DEV_AUTH_BUTTON_CLASS } from './authButtonClass';
+
 const toAppUser = (userData: NonNullable<GetUserQuery['user']>): User => ({
     id: userData.id,
     username: userData.username,
@@ -87,27 +89,26 @@ const DevLogin: FC = () => {
     };
 
     return (
-        <div className="pt-2 space-y-3">
-            <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-outline-variant" />
-                <span className="mx-3 text-xs uppercase tracking-wider text-on-surface-variant">Local Dev Only</span>
-                <div className="flex-grow border-t border-outline-variant" />
+        <div>
+            <div
+                className="mt-[18px] mb-2.5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--lp-ink-faint,#5b6d7a)]"
+                aria-hidden="true"
+            >
+                <span className="h-px flex-1 bg-[var(--lp-line,rgba(15,30,43,0.16))]" />
+                <span>Local dev</span>
+                <span className="h-px flex-1 bg-[var(--lp-line,rgba(15,30,43,0.16))]" />
             </div>
 
-            <button
-                type="button"
-                onClick={handleDevLogin}
-                className="w-full border border-dashed border-primary/50 bg-primary-fixed/30 text-on-surface font-label-md py-3 rounded-lg hover:bg-primary-fixed/50 transition-all flex items-center justify-center gap-3 cursor-pointer"
-            >
-                <Terminal className="w-4 h-4 text-primary" />
+            <button type="button" onClick={handleDevLogin} className={DEV_AUTH_BUTTON_CLASS}>
+                <Terminal className="h-4 w-4" aria-hidden="true" />
                 Continue as Dev User
             </button>
 
-            <div className="text-center">
+            <div className="mt-2.5 text-center">
                 <button
                     type="button"
                     onClick={handleReset}
-                    className="text-xs text-on-surface-variant hover:text-primary underline cursor-pointer"
+                    className="cursor-pointer rounded-sm text-xs text-[var(--lp-ink-faint,#5b6d7a)] underline underline-offset-[3px] transition-colors duration-[140ms] hover:text-[var(--lp-cobalt,#1f4ed8)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--lp-cobalt,#1f4ed8)]"
                 >
                     Reset dummy user data
                 </button>

@@ -12,6 +12,7 @@ import { useAuth } from '@/lib/helpers/useAuth';
 import { handleCreateUser } from '@/lib/helpers/userCreationOnLogin';
 import { useUser } from '@/lib/helpers/useUser';
 
+import { SIMPLE_AUTH_BUTTON_CLASS } from './authButtonClass';
 import GoogleIcon from '../Decoration/GoogleIcon';
 
 interface GoogleLoginProps {
@@ -45,12 +46,8 @@ const GoogleLogin: FC<GoogleLoginProps> = ({ simple = false }) => {
 
     if (simple) {
         return (
-            <button
-                type="button"
-                onClick={handleClick}
-                className="w-full border border-outline-variant text-on-surface font-label-md py-3 rounded-lg hover:bg-surface-container-low transition-all flex items-center justify-center gap-3 cursor-pointer"
-            >
-                <GoogleIcon className="w-5 h-5" />
+            <button type="button" onClick={handleClick} className={SIMPLE_AUTH_BUTTON_CLASS}>
+                <GoogleIcon className="h-[18px] w-[18px]" aria-hidden="true" />
                 Continue with Google
             </button>
         );
