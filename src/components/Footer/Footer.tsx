@@ -1,19 +1,27 @@
 import { FC } from 'react';
 
+import TetherMark from '@/components/Landing/TetherMark';
+
 const Footer: FC = () => (
-    <footer className="bg-surface py-24 border-t border-outline-variant">
-        <div className="max-w-[1440px] mx-auto px-8">
-            <nav className="flex flex-wrap justify-center gap-8">
-                <a href="#" className="text-on-surface-variant hover:text-primary font-label-md transition-colors">
-                    About Us
+    <footer className="border-t border-[var(--lp-line)] bg-[var(--lp-paper)]">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 py-8 sm:px-8">
+            <div className="flex items-center gap-2.5">
+                <TetherMark className="h-6 w-6" />
+                <span className="text-[15px] font-bold tracking-[-0.02em] text-[var(--lp-ink)]">tether</span>
+                <span className="hidden text-[13px] text-[var(--lp-ink-faint)] sm:inline">
+                    Tickets, in their place.
+                </span>
+            </div>
+
+            <div className="flex items-center gap-5">
+                <a
+                    href="#top"
+                    className="rounded text-[13px] font-medium text-[var(--lp-ink-soft)] transition-colors hover:text-[var(--lp-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lp-cobalt)]"
+                >
+                    Back to top
                 </a>
-                <a href="#" className="text-on-surface-variant hover:text-primary font-label-md transition-colors">
-                    Terms of Service
-                </a>
-                <a href="#" className="text-on-surface-variant hover:text-primary font-label-md transition-colors">
-                    Privacy Policy
-                </a>
-            </nav>
+                <span className="font-mono text-[11px] text-[var(--lp-ink-faint)]">© 2026 Tether</span>
+            </div>
         </div>
     </footer>
 );

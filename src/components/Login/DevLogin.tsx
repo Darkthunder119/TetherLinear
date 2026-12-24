@@ -87,28 +87,18 @@ const DevLogin: FC = () => {
     };
 
     return (
-        <div className="pt-2 space-y-3">
-            <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-outline-variant" />
-                <span className="mx-3 text-xs uppercase tracking-wider text-on-surface-variant">Local Dev Only</span>
-                <div className="flex-grow border-t border-outline-variant" />
+        <div>
+            <div className="auth-divider" aria-hidden="true">
+                <span>Local dev</span>
             </div>
 
-            <button
-                type="button"
-                onClick={handleDevLogin}
-                className="w-full border border-dashed border-primary/50 bg-primary-fixed/30 text-on-surface font-label-md py-3 rounded-lg hover:bg-primary-fixed/50 transition-all flex items-center justify-center gap-3 cursor-pointer"
-            >
-                <Terminal className="w-4 h-4 text-primary" />
+            <button type="button" onClick={handleDevLogin} className="landing-dev-btn">
+                <Terminal className="h-4 w-4" aria-hidden="true" />
                 Continue as Dev User
             </button>
 
-            <div className="text-center">
-                <button
-                    type="button"
-                    onClick={handleReset}
-                    className="text-xs text-on-surface-variant hover:text-primary underline cursor-pointer"
-                >
+            <div className="mt-2.5 text-center">
+                <button type="button" onClick={handleReset} className="landing-reset-btn">
                     Reset dummy user data
                 </button>
             </div>
