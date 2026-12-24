@@ -2,8 +2,6 @@ import { FC } from 'react';
 
 import { GripVertical } from 'lucide-react';
 
-// TODO: Re-enable pricing once we have more features fleshed out.
-// import Pricing from '@/components/Pricing/Pricing';
 import Footer from '@/components/Footer/Footer';
 import LandingBoard from '@/components/Landing/LandingBoard';
 import TetherMark from '@/components/Landing/TetherMark';
@@ -23,11 +21,13 @@ const FLOW_COPY: Record<string, string> = {
     'done': 'Finished work stays on the same board, so the state of the sprint never lives in two places.',
 };
 
+const DEFAULT_FLOW_COPY = 'Tickets in this lane show their key, priority, tags, and owner.';
+
 const FLOW_STEPS = BOARD_LANES.map((lane) => ({
     id: lane.id,
     lane: lane.title,
     accent: lane.accent,
-    body: FLOW_COPY[lane.id] ?? '',
+    body: FLOW_COPY[lane.id] ?? DEFAULT_FLOW_COPY,
 }));
 
 const Login: FC = () => (
@@ -202,7 +202,7 @@ const Login: FC = () => (
                 </div>
             </section>
 
-            {/* <Pricing /> */}
+            {/* TODO: Restore <Pricing /> once more features are fleshed out. */}
         </main>
 
         <Footer />

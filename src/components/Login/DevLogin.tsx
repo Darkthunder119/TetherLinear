@@ -11,6 +11,8 @@ import { GetUserDocument, type GetUserQuery } from '@/lib/graphql/generated/grap
 import { useAuth } from '@/lib/helpers/useAuth';
 import { useUser } from '@/lib/helpers/useUser';
 
+import { DEV_AUTH_BUTTON_CLASS } from './authButtonClass';
+
 const toAppUser = (userData: NonNullable<GetUserQuery['user']>): User => ({
     id: userData.id,
     username: userData.username,
@@ -97,11 +99,7 @@ const DevLogin: FC = () => {
                 <span className="h-px flex-1 bg-[var(--lp-line,rgba(15,30,43,0.16))]" />
             </div>
 
-            <button
-                type="button"
-                onClick={handleDevLogin}
-                className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[7px] border-[1.5px] border-dashed border-[rgba(31,78,216,0.55)] bg-[rgba(31,78,216,0.06)] px-4 text-[14px] font-semibold leading-none text-[var(--lp-cobalt-deep,#163ca9)] transition-colors duration-[140ms] hover:bg-[rgba(31,78,216,0.11)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--lp-cobalt,#1f4ed8)]"
-            >
+            <button type="button" onClick={handleDevLogin} className={DEV_AUTH_BUTTON_CLASS}>
                 <Terminal className="h-4 w-4" aria-hidden="true" />
                 Continue as Dev User
             </button>
